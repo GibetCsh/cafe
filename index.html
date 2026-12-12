@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cran</title>
-<meta name="claude:search" content="Cran, carnet de recettes de café : on ajoute, modifie, cherche et filtre ses recettes par méthode et par statut (à tester, en réglage, validée), avec dose, sortie, ratio, réglage du moulin, temps et un carnet d'essais par recette, plus une analyse des essais par Claude, un diagnostic avec conseil de réglage après chaque essai, un chronomètre d'extraction avec plage cible et un calculateur de ratio café/eau. Fiches claires sous un bandeau brun espresso avec accents crème et turquoise. Ressemble à un journal de barista ou un carnet de réglage d'espresso.">
+<meta name="claude:search" content="Cran, carnet de recettes de café : on ajoute, modifie, cherche et filtre ses recettes par méthode et par statut (à tester, en réglage, validée), avec dose, sortie, ratio, réglage du moulin, temps et un carnet d'essais par recette, plus une analyse des essais par Claude, un diagnostic avec conseil de réglage après chaque essai, un chronomètre d'extraction avec plage cible et un calculateur de ratio café/eau, utilisables d'une main sur téléphone. Fiches claires sous un bandeau brun espresso avec accents crème et turquoise. Ressemble à un journal de barista ou un carnet de réglage d'espresso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -99,6 +99,24 @@ textarea{resize:vertical;min-height:90px}
 .think{display:flex;gap:10px;align-items:center;color:var(--mute)}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--acc)}
 @media(prefers-reduced-motion:no-preference){.dot{animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.2}}}
+.mbar{display:none}
+@media(max-width:600px){
+ header{padding-top:18px}header .hbtns{display:none}h1{font-size:34px}
+ #dlgT .kb{display:none}
+ .tools{margin-top:14px}
+ .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--top);box-shadow:0 -4px 18px #0004}
+ .mbar .btn{flex:1;min-height:52px;font-size:17px}
+ main{padding-bottom:110px}
+ dialog#dlgT{inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+ #dlgT .tgrid{padding:12px 12px 0}
+ #dlgT .frow{position:sticky;bottom:0;background:var(--card);padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important}
+ #dlgT .frow .btn{flex:1;min-height:52px}
+ .clock{font-size:96px;padding:14px 0}
+ #t_go{flex:1 1 100%;min-height:76px;font-size:22px}
+ #t_lap,#t_reset{min-height:56px;font-size:17px}
+ .acts button,.acts a{min-height:44px}
+ .fav{width:48px;height:48px}
+}
 .foot{padding:0 16px 32px;font-size:13px;color:var(--mute)}
 .hbtns{display:flex;gap:10px;flex-wrap:wrap}
 .btn.light{background:transparent;border:1px solid #6b4a37;color:#f6eadc}
@@ -156,6 +174,7 @@ textarea{resize:vertical;min-height:90px}
 <div class="grid" id="grid"></div>
 <div class="empty" id="empty" hidden></div>
 </main>
+<nav class="mbar" aria-label="Actions rapides"><button class="btn light" id="mChrono">Chrono et ratio</button><button class="btn" id="mAdd">+ Recette</button></nav>
 <footer class="wrap foot">Cran <span id="ver"></span></footer>
 
 <dialog id="dlg">
@@ -237,9 +256,9 @@ textarea{resize:vertical;min-height:90px}
 <div class="row"><button class="btn" id="t_go">Démarrer</button><button class="btn ghost" id="t_lap" disabled>Étape</button><button class="btn ghost" id="t_reset">Zéro</button></div>
 <ol class="laps" id="laps"></ol>
 <button class="btn ghost" id="t_save" disabled>Noter comme essai</button>
-<p class="origin" style="font-size:13px">Espace : démarrer ou arrêter. « Étape » marque une pré-infusion, un bloom ou un versement.</p>
+<p class="origin kb" style="font-size:13px">Espace : démarrer ou arrêter. « Étape » marque une pré-infusion, un bloom ou un versement.</p>
 </section>
-<section class="panel" aria-labelledby="hr">
+<section class="panel" aria-labelledby="hr" id="ratioPanel">
 <h3 id="hr">Calculateur de ratio</h3>
 <div class="presets" id="presets"></div>
 <div class="big3">
@@ -271,7 +290,7 @@ textarea{resize:vertical;min-height:90px}
 
 <script>
 {
-const VERSION="0.6.0";
+const VERSION="0.7.0";
 const METHODES=["Espresso","V60","AeroPress","Piston","Chemex","Moka","Kalita","Cold brew","Autre"];
 const STATUTS={test:"À tester",reglage:"En réglage",ok:"Validée"};
 const $=id=>document.getElementById(id);
@@ -400,6 +419,7 @@ function render(){
   $("info").textContent=l.length!==n?`${l.length} affichée${l.length>1?"s":""} sur ${n}`:"";
   $("grid").innerHTML=l.map(carte).join("");
   open.forEach(id=>{const d=document.querySelector(`.card[data-id="${CSS.escape(id)}"] details`);if(d)d.open=true});
+  if($("dlgT").open)toolOptions();
   const e=$("empty");e.hidden=l.length>0;
   e.textContent=n?"Aucune recette ne correspond à ces filtres.":"Aucune recette encore. Ajoutez la première avec « Nouvelle recette ».";
 }
@@ -596,9 +616,10 @@ function tick(){
 }
 function startStop(){
   if(run){acc+=performance.now()-t0;run=false;cancelAnimationFrame(raf)}else{t0=performance.now();run=true;raf=requestAnimationFrame(tick)}
+  wake(run);
   $("t_go").textContent=run?"Arrêter":elapsed()?"Reprendre":"Démarrer";$("t_lap").disabled=!run;$("t_save").disabled=run||!elapsed()||!col;tick();
 }
-function resetT(){run=false;cancelAnimationFrame(raf);acc=0;laps=[];$("laps").innerHTML="";$("t_go").textContent="Démarrer";$("t_lap").disabled=true;$("t_save").disabled=true;tick()}
+function resetT(){wake(false);run=false;cancelAnimationFrame(raf);acc=0;laps=[];$("laps").innerHTML="";$("t_go").textContent="Démarrer";$("t_lap").disabled=true;$("t_save").disabled=true;tick()}
 $("t_go").onclick=startStop;$("t_reset").onclick=resetT;
 $("t_lap").onclick=()=>{const s=elapsed()/1000;laps.push(s);$("laps").innerHTML=laps.map((x,i)=>`<li>Étape ${i+1} · ${x.toFixed(1).replace(".",",")} s${i?` (+${(x-laps[i-1]).toFixed(1).replace(".",",")} s)`:""}</li>`).join("")};
 $("t_rec").onchange=()=>{remember("cafe.trec",$("t_rec").value);tick()};
@@ -643,8 +664,19 @@ function toolOptions(){
   const opts=recettes.slice().sort((a,b)=>a.nom.localeCompare(b.nom,"fr")).map(r=>`<option value="${esc(r.id)}">${esc(r.nom)}</option>`).join("");
   for(const [id,first] of [["t_rec","Aucune (plage 25-35 s)"],["r_rec","—"]]){const v=$(id).value;$(id).innerHTML=`<option value="">${first}</option>`+opts;$(id).value=recettes.some(r=>r.id===v)?v:""}
 }
-$("toolsBtn").onclick=()=>{toolOptions();if(!$("t_rec").value){try{const v=localStorage.getItem("cafe.trec");if(recettes.some(r=>r.id===v))$("t_rec").value=v}catch(x){}}tick();$("dlgT").showModal()};
-$("closeT").onclick=()=>$("dlgT").close();
+function openTools(focus){
+  toolOptions();if(!$("t_rec").value){try{const v=localStorage.getItem("cafe.trec");if(recettes.some(r=>r.id===v))$("t_rec").value=v}catch(x){}}
+  tick();if(!$("dlgT").open)$("dlgT").showModal();
+  if(focus==="ratio")$("ratioPanel").scrollIntoView({block:"start"});else $("dlgT").scrollTop=0;
+}
+$("toolsBtn").onclick=$("mChrono").onclick=()=>openTools();
+$("mAdd").onclick=()=>ouvrir(null);
+$("closeT").onclick=()=>{$("dlgT").close();if(/^#(chrono|ratio)$/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)};
+const fromHash=()=>{const h=location.hash;if(h==="#chrono")openTools();else if(h==="#ratio")openTools("ratio")};
+addEventListener("hashchange",fromHash);fromHash();
+/* écran allumé pendant le chrono, si le navigateur le permet */
+let lock=null;
+const wake=async on=>{try{if(on&&!lock&&navigator.wakeLock){lock=await navigator.wakeLock.request("screen");lock.addEventListener("release",()=>lock=null)}else if(!on&&lock){await lock.release();lock=null}}catch(x){lock=null}};
 tick();
 
 render();

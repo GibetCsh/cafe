@@ -21,6 +21,12 @@ Elle s'appuie sur deux fonctions fournies par cette page :
 Ouvert en dehors de Claude (en local ou sur un autre hébergement), le fichier s'affiche
 mais ne peut ni charger ni enregistrer de recettes.
 
+## Sur iPhone
+
+Ouvrir le lien de l'appli dans Safari, se connecter à Claude, puis Partager › « Sur l'écran d'accueil ».
+Pour arriver directement sur le chronomètre, ajouter `#chrono` à la fin du lien avant de l'ajouter à l'écran d'accueil (`#ratio` pour le calculateur).
+L'icône et le mode plein écran de l'écran d'accueil sont ceux de claude.ai : la page de l'appli ne peut pas les changer.
+
 ## Versions
 
 Le numéro de version suit [SemVer](https://semver.org/lang/fr/) et s'affiche en bas de l'appli.
