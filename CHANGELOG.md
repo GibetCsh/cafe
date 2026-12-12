@@ -3,6 +3,13 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon [SemVer](https://semver.org/lang/fr/) :
 correctif = PATCH (0.6.1), ajout ou changement de fonction = MINOR (0.7.0), changement qui casse les données existantes = MAJOR.
 
+## [0.7.0] - 2026-12-12
+### Ajouté
+- Barre d'actions en bas d'écran sur téléphone (« Chrono et ratio », « + Recette »), à portée de pouce.
+- Chronomètre en plein écran sur téléphone, avec un grand bouton Démarrer.
+- Liens directs : ajouter `#chrono` ou `#ratio` à l'adresse de l'appli ouvre directement l'outil.
+- L'écran reste allumé pendant le chrono, quand le navigateur le permet.
+
 ## [0.6.0] - 2026-12-12
 ### Ajouté
 - Numéro de version affiché en bas de l'appli.
