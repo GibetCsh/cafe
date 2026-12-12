@@ -3,6 +3,10 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon [SemVer](https://semver.org/lang/fr/) :
 correctif = PATCH (0.6.1), ajout ou changement de fonction = MINOR (0.7.0), changement qui casse les données existantes = MAJOR.
 
+## [0.7.1] - 2026-12-12
+### Corrigé
+- « Nouvel essai » n'ouvre plus le calendrier tout seul sur iPhone : la date du jour est déjà remplie et le calendrier ne s'ouvre que si on touche la date. Même chose pour le clavier à l'ouverture de « Chrono et ratio » et de l'analyse Claude.
+
 ## [0.7.0] - 2026-12-12
 ### Ajouté
 - Barre d'actions en bas d'écran sur téléphone (« Chrono et ratio », « + Recette »), à portée de pouce.

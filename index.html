@@ -221,7 +221,7 @@ textarea{resize:vertical;min-height:90px}
 
 <dialog id="dlgE">
 <form id="formE">
-<h2 style="font-size:26px">Nouvel essai</h2>
+<h2 style="font-size:26px;outline:none" tabindex="-1" autofocus>Nouvel essai</h2>
 <p class="origin" id="eFor"></p>
 <div class="f2">
 <label>Date<input id="e_date" type="date" required></label>
@@ -249,7 +249,7 @@ textarea{resize:vertical;min-height:90px}
 <dialog id="dlgT" aria-label="Chronomètre et calculateur de ratio">
 <div class="tgrid">
 <section class="panel" aria-labelledby="hc">
-<h3 id="hc">Chronomètre</h3>
+<h3 id="hc" tabindex="-1" autofocus style="outline:none">Chronomètre</h3>
 <label>Recette en cours<select id="t_rec"><option value="">Aucune (plage 25-35 s)</option></select></label>
 <div class="clock" id="clock" aria-live="off">0,0</div>
 <div><div class="track"><div class="zone" id="zone"></div><div class="pos" id="pos"></div></div><div class="scale"><span>0 s</span><span id="zoneTxt">cible 25-35 s</span><span id="maxTxt">45 s</span></div></div>
@@ -276,7 +276,7 @@ textarea{resize:vertical;min-height:90px}
 
 <dialog id="dlgA">
 <form id="formA">
-<h2 style="font-size:26px">Analyse de Claude</h2>
+<h2 style="font-size:26px;outline:none" tabindex="-1" autofocus>Analyse de Claude</h2>
 <p class="origin" id="aFor"></p>
 <label>Une précision pour Claude ? (facultatif)<input id="a_q" maxlength="300" placeholder="Ex. le shot gicle sur les côtés, je veux plus de corps…"></label>
 <div class="frow" style="justify-content:flex-start"><button type="submit" class="btn" id="a_go">Analyser mes essais</button><button type="button" class="btn ghost" id="a_stop" hidden>Arrêter</button></div>
@@ -290,7 +290,7 @@ textarea{resize:vertical;min-height:90px}
 
 <script>
 {
-const VERSION="0.7.0";
+const VERSION="0.7.1";
 const METHODES=["Espresso","V60","AeroPress","Piston","Chemex","Moka","Kalita","Cold brew","Autre"];
 const STATUTS={test:"À tester",reglage:"En réglage",ok:"Validée"};
 const $=id=>document.getElementById(id);
