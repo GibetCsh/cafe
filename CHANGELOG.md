@@ -3,6 +3,15 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon [SemVer](https://semver.org/lang/fr/) :
 correctif = PATCH (0.6.1), ajout ou changement de fonction = MINOR (0.7.0), changement qui casse les données existantes = MAJOR.
 
+## [0.8.0] - 2026-12-13
+### Ajouté
+- Le conseil de Claude appliqué est gardé sur la carte de la recette (« Conseil de Claude », avec le prochain essai), jusqu'au prochain essai noté.
+- Après « Appliquer ce réglage à la recette », l'analyse affiche ce qui a changé (par exemple « sortie 33 g → 34 g »), ou indique que la recette avait déjà ces valeurs.
+
+### Corrigé
+- « Nouvel essai » part des valeurs de la recette, et non plus de celles du dernier essai : un réglage appliqué depuis l'analyse se retrouve bien au prochain essai.
+- Modifier une recette n'ouvre plus le clavier tout seul sur iPhone.
+
 ## [0.7.1] - 2026-12-12
 ### Corrigé
 - « Nouvel essai » n'ouvre plus le calendrier tout seul sur iPhone : la date du jour est déjà remplie et le calendrier ne s'ouvre que si on touche la date. Même chose pour le clavier à l'ouverture de « Chrono et ratio » et de l'analyse Claude.

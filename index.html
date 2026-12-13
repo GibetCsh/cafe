@@ -179,7 +179,7 @@ textarea{resize:vertical;min-height:90px}
 
 <dialog id="dlg">
 <form id="form">
-<h2 id="dlgTitle" style="font-size:28px">Nouvelle recette</h2>
+<h2 id="dlgTitle" style="font-size:28px;outline:none" tabindex="-1" autofocus>Nouvelle recette</h2>
 <label>Nom de la recette<input id="f_nom" required maxlength="80" placeholder="Ex. Lugat Winter Blend"></label>
 <div class="f2">
 <label>Méthode<select id="f_methode"></select></label>
@@ -290,7 +290,7 @@ textarea{resize:vertical;min-height:90px}
 
 <script>
 {
-const VERSION="0.7.1";
+const VERSION="0.8.0";
 const METHODES=["Espresso","V60","AeroPress","Piston","Chemex","Moka","Kalita","Cold brew","Autre"];
 const STATUTS={test:"À tester",reglage:"En réglage",ok:"Validée"};
 const $=id=>document.getElementById(id);
@@ -303,7 +303,7 @@ const ratioOf=r=>r.dose&&r.eau?r.eau/r.dose:null;
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const fmtD=s=>{const m=String(s||"").match(/^(\d{4})-(\d\d)-(\d\d)$/);return m?`${m[3]}/${m[2]}`:esc(s)};
 
-let sample=null,sampleOK=false,aiCtl=null,aiId=null,aiNext=null,col=null,recettes=[],filtre="Toutes",editId=null,essaiId=null,lastDeleted=null;
+let aiLast=null,sample=null,sampleOK=false,aiCtl=null,aiId=null,aiNext=null,col=null,recettes=[],filtre="Toutes",editId=null,essaiId=null,lastDeleted=null;
 try{filtre=localStorage.getItem("cafe.filtre")||"Toutes";$("sort").value=localStorage.getItem("cafe.sort")||"recent";$("stat").value=localStorage.getItem("cafe.stat")||""}catch(e){}
 const remember=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 
@@ -406,7 +406,7 @@ function carte(r){
   ${es.length?`<details><summary>Carnet d'essais · ${es.length}</summary><ol class="ess">${
     es.map((e,i)=>`<li><div><b>${e.date?fmtD(e.date)+" · ":"Essai "+(i+1)+" · "}${fr(e.dose)} → ${fr(e.eau)} g${e.temps!=null?" · "+esc(e.temps)+" s":""}${e.reglage?" · moulin "+esc(e.reglage):""}</b>${e.gout?`<span>${esc(e.gout)}</span>`:""}</div><button data-act="delE" data-i="${i}" aria-label="Supprimer l'essai" title="Supprimer l'essai">×</button></li>`).join("")
   }</ol></details>`:""}
-  ${es.length?adviceHTML(conseil(r,es[es.length-1],es[es.length-2]),"Après l'essai "+es.length):""}
+  ${r.conseilClaude&&typeof r.conseilClaude==="object"?`<div class="advice"><h4>Conseil de Claude${r.conseilClaude.date?" · "+fmtD(r.conseilClaude.date):""}</h4>${r.conseilClaude.texte?`<div>${esc(r.conseilClaude.texte)}</div>`:""}<div class="next">Prochain essai : ${fr(r.conseilClaude.dose)} g → ${fr(r.conseilClaude.eau)} g${r.conseilClaude.reglage?` · moulin ${esc(r.conseilClaude.reglage)}`:""}</div></div>`:es.length?adviceHTML(conseil(r,es[es.length-1],es[es.length-2]),"Après l'essai "+es.length):""}
   <div class="acts"><button class="pri" data-act="essai">+ Essai</button>${r.notes&&r.notes.length>140?`<button data-act="more">Tout lire</button>`:""}${sampleOK&&es.length?`<button data-act="ai">Analyser avec Claude</button>`:""}<button data-act="edit">Modifier</button><button data-act="dup">Dupliquer</button>${lien?`<a href="${esc(lien)}" target="_blank" rel="noopener">Fiche</a>`:""}</div>
   </article>`;
 }
@@ -451,7 +451,7 @@ async function sauver(ev){
   const data={};F.forEach(k=>data[k]=$("f_"+k).value.trim());
   data.dose=num(data.dose);data.eau=num(data.eau);data.temp=num(data.temp);
   Object.assign(data,parseT($("f_temps").value));
-  data.note=+$("f_note").value||0;data.favori=old?.favori||false;data.essais=old?.essais||[];
+  data.note=+$("f_note").value||0;data.favori=old?.favori||false;data.essais=old?.essais||[];data.conseilClaude=old?.conseilClaude??null;
   data.creeLe=old?.creeLe||Date.now();data.modifieLe=Date.now();
   $("saveBtn").disabled=true;
   try{await (editId?col.doc(editId).set(data):col.add(data));$("dlg").close();toast(editId?"Recette mise à jour":"Recette ajoutée")}
@@ -469,8 +469,8 @@ async function supprimer(){
 function ouvrirEssai(r){
   essaiId=r.id;$("eFor").textContent=r.nom;
   const es=r.essais||[],p=es[es.length-1]||{};
-  $("e_date").value=today();$("e_dose").value=p.dose??r.dose??"";$("e_eau").value=p.eau??r.eau??"";
-  $("e_temps").value="";$("e_reglage").value=p.reglage??r.reglage??"";$("e_gout").value="";
+  $("e_date").value=today();$("e_dose").value=r.dose??p.dose??"";$("e_eau").value=r.eau??p.eau??"";
+  $("e_temps").value="";$("e_reglage").value=r.reglage||p.reglage||"";$("e_gout").value="";
   document.querySelector('input[name=e_mode][value=none]').checked=true;
   $("dlgE").showModal();previewE();
 }
@@ -479,7 +479,7 @@ async function sauverEssai(ev){
   ev.preventDefault();
   const r=recettes.find(x=>x.id===essaiId);if(!r||!col)return;
   const e={date:$("e_date").value,dose:num($("e_dose").value),eau:num($("e_eau").value),temps:num($("e_temps").value),reglage:$("e_reglage").value.trim(),gout:$("e_gout").value.trim()};
-  const patch={essais:[...(r.essais||[]),e],modifieLe:Date.now()};
+  const patch={essais:[...(r.essais||[]),e],modifieLe:Date.now(),conseilClaude:null};
   const mode=document.querySelector('input[name=e_mode]:checked')?.value||"none";
   if(mode==="report"||mode==="ok"){Object.assign(patch,{dose:e.dose,eau:e.eau,reglage:e.reglage});if(mode==="ok")patch.statut="ok"}
   if(mode==="next"){const c=conseil(r,e,(r.essais||[]).slice(-1)[0]);Object.assign(patch,{dose:c.next.dose,eau:c.next.eau,reglage:c.next.reglage})}
@@ -526,7 +526,7 @@ async function analyser(ev){
   aiCtl=new AbortController();$("a_go").disabled=true;$("a_stop").hidden=false;$("a_apply").hidden=true;aiNext=null;
   $("a_out").innerHTML=`<div class="think"><span class="dot"></span>Claude lit tes essais… (souvent 10 à 40 s)</div>`;
   try{
-    const j=await sample.json(promptAI(r,$("a_q").value.trim()),{signal:aiCtl.signal});
+    const j=aiLast=await sample.json(promptAI(r,$("a_q").value.trim()),{signal:aiCtl.signal});
     const p=j&&typeof j.prochain==="object"?j.prochain:{};
     aiNext={dose:num(p.dose),eau:num(p.sortie),reglage:p.moulin!=null?String(p.moulin).slice(0,20):""};
     const hasNext=aiNext.dose||aiNext.eau||aiNext.reglage;
@@ -551,10 +551,18 @@ $("a_stop").onclick=()=>aiCtl?.abort();
 $("closeA").onclick=()=>{aiCtl?.abort();$("dlgA").close()};
 $("a_apply").onclick=async()=>{
   const r=recettes.find(x=>x.id===aiId);if(!r||!aiNext||!col)return;
-  const patch={modifieLe:Date.now()};if(aiNext.dose)patch.dose=aiNext.dose;if(aiNext.eau)patch.eau=aiNext.eau;if(aiNext.reglage)patch.reglage=aiNext.reglage;
+  const patch={modifieLe:Date.now()},diff=[];
+  const chg=(k,lab,unit)=>{const v=aiNext[k];if(v==null||v==="")return;patch[k]=v;if(String(r[k]??"")!==String(v))diff.push(`${lab} ${fr(r[k])}${unit} → ${fr(v)}${unit}`)};
+  chg("dose","dose"," g");chg("eau","sortie"," g");chg("reglage","moulin","");
   if(r.statut==="test")patch.statut="reglage";
+  patch.conseilClaude={texte:String(aiLast?.conseil||"").slice(0,600),dose:aiNext.dose,eau:aiNext.eau,reglage:aiNext.reglage,date:today()};
   $("a_apply").disabled=true;
-  try{await col.doc(r.id).update(patch);toast("Réglage appliqué à la recette");$("a_apply").hidden=true}catch(e){toast("Échec de l'enregistrement.")}
+  try{
+    await col.doc(r.id).update(patch);$("a_apply").hidden=true;
+    const msg=diff.length?`Recette mise à jour : ${diff.join(", ")}.`:"La recette avait déjà ces valeurs : rien à changer, le conseil est gardé sur sa carte.";
+    $("a_out").insertAdjacentHTML("beforeend",sec("C'est fait",`<p>${esc(msg)} « Nouvel essai » partira de ces valeurs.</p>`,"nextbox"));
+    toast(diff.length?"Recette mise à jour":"Recette déjà à jour");
+  }catch(e){toast("Échec de l'enregistrement.")}
   $("a_apply").disabled=false;
 };
 (async()=>{sample=await claude.use("sample").catch(()=>null);sampleOK=!!sample;if(sampleOK)render()})();
