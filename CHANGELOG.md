@@ -3,6 +3,30 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon [SemVer](https://semver.org/lang/fr/) :
 correctif = PATCH (0.6.1), ajout ou changement de fonction = MINOR (0.7.0), changement qui casse les données existantes = MAJOR.
 
+## [0.10.0] - 2026-12-28
+### Ajouté
+- Procédures d'entretien pas à pas dans « Entretien », vérifiées dans les notices Sage et Baratza : rinçage, détartrage, filtre à eau, brossage et nettoyage complet du moulin, avec les précautions à prendre. Les conseils qui ne viennent pas des notices sont signalés.
+- « Signaler à faire dès maintenant » : fait apparaître un entretien sans attendre son échéance, par exemple quand la machine clignote ou que la dernière date est inconnue.
+
+## [0.9.0] - 2026-12-28
+### Ajouté
+- Archivage : « Plus… » puis « Archiver » masque un café de la liste, du chrono et du calculateur, sans rien supprimer. Le filtre « Archivés » permet de le retrouver et de le remettre dans le carnet.
+- Entretien : compteur de cafés pour la machine et de café moulu pour le moulin, alimenté par les essais notés, avec un bouton « + Café non noté » en appoint.
+- Rappels d'entretien dans l'appli (bandeau et pastille) d'après les préconisations de Sage et de Baratza, avec mode d'emploi, dates passées et intervalle modifiable. Lien direct : `#entretien`.
+- Modifier un essai en le touchant dans le carnet, et annuler la suppression d'un essai.
+- Bouton « Chrono » sur chaque carte, qui ouvre le chronomètre avec la bonne recette.
+- Tri « Derniers préparés », utilisé par défaut.
+
+### Changé
+- Cartes plus courtes : actions secondaires sous « Plus… », matériel affiché seulement s'il diffère d'une recette à l'autre, barre de ratio retirée.
+- Essais affichés du plus récent au plus ancien.
+- Filtres plus compacts sur téléphone, boutons plus contrastés, tutoiement partout.
+- Après « Noter comme essai », le chrono se ferme et se remet à zéro.
+- Une saisie en cours est gardée quand une nouvelle version recharge la page.
+
+### Corrigé
+- Les messages d'erreur et de confirmation ne passent plus derrière la fenêtre ouverte.
+
 ## [0.8.0] - 2026-12-13
 ### Ajouté
 - Le conseil de Claude appliqué est gardé sur la carte de la recette (« Conseil de Claude », avec le prochain essai), jusqu'au prochain essai noté.
