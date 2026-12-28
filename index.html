@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cran</title>
-<meta name="claude:search" content="Cran, carnet de recettes de café : on ajoute, modifie, cherche et filtre ses recettes par méthode et par statut (à tester, en réglage, validée), avec dose, sortie, ratio, réglage du moulin, temps et un carnet d'essais par recette, plus une analyse des essais par Claude, un diagnostic avec conseil de réglage après chaque essai, un chronomètre d'extraction avec plage cible et un calculateur de ratio café/eau, utilisables d'une main sur téléphone. Fiches claires sous un bandeau brun espresso avec accents crème et turquoise. Ressemble à un journal de barista ou un carnet de réglage d'espresso.">
+<meta name="claude:search" content="Cran, carnet de recettes de café : on ajoute, modifie, cherche et filtre ses recettes par méthode et par statut (à tester, en réglage, validée), avec dose, sortie, ratio, réglage du moulin, temps et un carnet d'essais par recette, plus une analyse des essais par Claude, un diagnostic avec conseil de réglage après chaque essai, un chronomètre d'extraction avec plage cible, un calculateur de ratio café/eau, l'archivage des cafés terminés et un suivi d'entretien de la machine et du moulin avec rappels, utilisables d'une main sur téléphone. Fiches claires sous un bandeau brun espresso avec accents crème et turquoise. Ressemble à un journal de barista ou un carnet de réglage d'espresso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +23,7 @@ header{background:var(--top);color:#f6eadc;padding:28px 16px 0}
 .hrow{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
 h1{font-size:clamp(32px,6vw,48px);color:#fff}
 .sub{color:var(--crema);margin:8px 0 0}
-.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;font-weight:600}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#0b7a73;color:#fff;font-weight:600}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .btn.danger{background:transparent;border:1px solid var(--warn);color:var(--warn)}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-bottom:18px}
@@ -52,8 +52,6 @@ main{padding:22px 16px 60px}
 .nums b{display:block;font-family:"Space Grotesk",sans-serif;font-size:19px;white-space:nowrap}
 .nums span{font-size:13px;color:var(--mute)}
 .meta{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
-.ratio{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
-.ratio i{display:block;height:100%;background:linear-gradient(90deg,#6b3f26,var(--crema))}
 .notes{font-size:15px;margin:0;white-space:pre-line}
 .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 details{border-top:1px solid var(--line);padding-top:10px}
@@ -61,10 +59,33 @@ summary{cursor:pointer;font-weight:600;font-size:15px;min-height:32px;display:fl
 .ess{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
 .ess li{display:flex;gap:8px;justify-content:space-between;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
 .ess b{font-weight:600;display:block}.ess span{color:var(--mute)}
-.ess button{flex:none;width:36px;height:36px;border:0;background:transparent;color:var(--mute);border-radius:8px;font-size:18px}
-.acts{display:flex;gap:8px;flex-wrap:wrap}
+.ess button[data-act=delE]{flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--mute);border-radius:8px;font-size:18px}
+.ess .ed{flex:1;border:0;background:transparent;text-align:start;padding:2px 0;min-height:44px;font-size:14px}
+.lire{border:0;background:transparent;color:var(--accInk);font-weight:600;font-size:15px;padding:0;min-height:36px;justify-self:start;text-align:start}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts[hidden]{display:none}
+.archive .nums,.archive h3{opacity:.7}
+.rappel{display:flex;gap:12px;align-items:center;justify-content:space-between;background:light-dark(#fdeccc,#4a3410);color:light-dark(#5f3d00,#f8d796);border-radius:16px;padding:12px 14px;margin:0 0 16px}
+.rappel[hidden]{display:none}.rappel p{margin:0;font-size:15px}.rappel b{display:block}
+.badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-inline-start:8px;border-radius:11px;background:var(--crema);color:#2e1b12;font-size:13px;font-weight:700}
+.badge[hidden]{display:none}
+#dlgM{width:min(980px,calc(100% - 24px))}
+.mhead{padding:22px 22px 0;display:grid;gap:10px}.mhead h2{font-size:28px;outline:none}
+.big{margin:0;font-size:15px;color:var(--mute)}.big b{font:700 34px/1 "Space Grotesk",sans-serif;color:var(--ink);margin-inline-end:6px}
+.tache{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
+.tache .l1{display:flex;gap:10px;justify-content:space-between;align-items:center}
+.tache h4{margin:0;font:600 17px/1.25 "Space Grotesk",Inter,sans-serif}
+.tache .etat{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.tache .etat strong{color:var(--ink)}.tache.du .etat strong{color:light-dark(#a8371c,#ff9a7f)}
+.tache .btn{flex:none;padding:0 14px}
+.jauge{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.jauge i{display:block;height:100%;background:var(--acc)}
+.tache.bientot .jauge i{background:var(--gold)}.tache.du .jauge i{background:var(--warn)}
+.tache details{border:0;padding:0}.tache summary{font-size:14px;min-height:44px;color:var(--accInk)}
+.tache ol{margin:0 0 8px;padding-inline-start:20px;font-size:15px}.tache li{margin:3px 0}
+.src{font-size:14px;color:var(--mute);margin:0 0 10px}.src a{color:var(--accInk)}
+.mini{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:0 0 10px}.mini label{flex:1 1 150px}
+.hist{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;font-size:14px}.hist button{min-height:44px;border:1px solid var(--line);border-radius:999px;background:transparent;padding:0 12px}
 .acts button,.acts a{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;display:inline-flex;align-items:center;color:inherit;text-decoration:none;font-size:15px}
-.acts .pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.acts .pri{background:#0b7a73;border-color:#0b7a73;color:#fff;font-weight:600}
 .empty{text-align:center;padding:50px 16px;color:var(--mute)}
 dialog{border:0;border-radius:20px;padding:0;background:var(--card);color:var(--ink);width:min(680px,calc(100% - 24px));max-height:calc(100% - 24px)}
 dialog::backdrop{background:#0009}
@@ -78,9 +99,9 @@ label.chk{display:flex;align-items:center;gap:10px;color:var(--ink)}label.chk in
 textarea{resize:vertical;min-height:90px}
 .calc{font-size:14px;color:var(--accInk);font-weight:600;margin:0}
 .frow{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--top);color:#fff;padding:10px 12px 10px 18px;border-radius:999px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 24px #0005;z-index:9;max-width:calc(100% - 24px)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--top);color:#fff;padding:10px 12px 10px 18px;border-radius:22px;width:max-content;display:flex;gap:12px;align-items:center;box-shadow:0 6px 24px #0005;z-index:9;max-width:calc(100% - 24px)}
 .toast[hidden]{display:none}
-.toast button{min-height:36px;border:0;border-radius:999px;background:var(--crema);color:#2e1b12;font-weight:600;padding:0 14px}
+.toast button{flex:none;min-height:44px;border:0;border-radius:999px;background:var(--crema);color:#2e1b12;font-weight:600;padding:0 14px}
 .advice{border-radius:14px;padding:12px 14px;background:var(--soft);border-inline-start:4px solid var(--acc);font-size:15px;display:grid;gap:6px}
 .advice.warn{border-color:var(--gold)}.advice.bad{border-color:var(--warn)}
 .advice h4{margin:0;font:600 16px/1.3 "Space Grotesk",Inter,sans-serif}
@@ -103,14 +124,15 @@ textarea{resize:vertical;min-height:90px}
 @media(max-width:600px){
  header{padding-top:18px}header .hbtns{display:none}h1{font-size:34px}
  #dlgT .kb{display:none}
- .tools{margin-top:14px}
+ .tools{margin-top:14px;padding-bottom:14px}.tools input{flex:1 1 100%}.tools select{flex:1 1 0;padding:0 8px}
+ .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
  .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--top);box-shadow:0 -4px 18px #0004}
- .mbar .btn{flex:1;min-height:52px;font-size:17px}
+ .mbar{gap:8px}.mbar .btn{flex:1 1 auto;min-height:52px;font-size:16px;padding:0 10px;white-space:nowrap}
  main{padding-bottom:110px}
- dialog#dlgT{inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
- #dlgT .tgrid{padding:12px 12px 0}
- #dlgT .frow{position:sticky;bottom:0;background:var(--card);padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important}
- #dlgT .frow .btn{flex:1;min-height:52px}
+ dialog#dlgT,dialog#dlgM{inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+ #dlgT .tgrid,#dlgM .tgrid{padding:12px 12px 0}.mhead{padding:18px 12px 0}
+ #dlgT .frow,#dlgM .frow{position:sticky;bottom:0;background:var(--card);padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important}
+ #dlgT .frow .btn,#dlgM .frow .btn{flex:1;min-height:52px}
  .clock{font-size:96px;padding:14px 0}
  #t_go{flex:1 1 100%;min-height:76px;font-size:22px}
  #t_lap,#t_reset{min-height:56px;font-size:17px}
@@ -148,7 +170,7 @@ textarea{resize:vertical;min-height:90px}
 <div class="wrap">
 <div class="hrow">
 <div><h1>Cran</h1><p class="sub" id="count">Chargement du carnet…</p></div>
-<div class="hbtns"><button class="btn light" id="toolsBtn">Chrono et ratio</button><button class="btn" id="addBtn">+ Nouvelle recette</button></div>
+<div class="hbtns"><button class="btn light" id="toolsBtn">Chrono et ratio</button><button class="btn light" id="entBtn">Entretien<span class="badge" hidden></span></button><button class="btn" id="addBtn">+ Nouvelle recette</button></div>
 </div>
 <div class="tools">
 <input id="q" type="search" placeholder="Chercher : café, origine, notes, moulin…" aria-label="Rechercher">
@@ -159,7 +181,8 @@ textarea{resize:vertical;min-height:90px}
 <option value="ok">Validées</option>
 </select>
 <select id="sort" aria-label="Trier">
-<option value="recent">Plus récentes</option>
+<option value="utilise">Derniers préparés</option>
+<option value="recent">Ajoutées récemment</option>
 <option value="nom">Nom A→Z</option>
 <option value="statut">Par statut</option>
 <option value="note">Mieux notées</option>
@@ -170,11 +193,12 @@ textarea{resize:vertical;min-height:90px}
 </div>
 </header>
 <main class="wrap">
+<section class="rappel" id="rappel" aria-label="Rappel d'entretien" hidden><p id="rappelTxt"></p><button class="btn" id="rappelBtn">Voir</button></section>
 <p class="status"><span id="info"></span><span id="warn"></span></p>
 <div class="grid" id="grid"></div>
 <div class="empty" id="empty" hidden></div>
 </main>
-<nav class="mbar" aria-label="Actions rapides"><button class="btn light" id="mChrono">Chrono et ratio</button><button class="btn" id="mAdd">+ Recette</button></nav>
+<nav class="mbar" aria-label="Actions rapides"><button class="btn light" id="mChrono">Chrono</button><button class="btn light" id="mEnt">Entretien<span class="badge" hidden></span></button><button class="btn" id="mAdd">+ Recette</button></nav>
 <footer class="wrap foot">Cran <span id="ver"></span></footer>
 
 <dialog id="dlg">
@@ -221,7 +245,7 @@ textarea{resize:vertical;min-height:90px}
 
 <dialog id="dlgE">
 <form id="formE">
-<h2 style="font-size:26px;outline:none" tabindex="-1" autofocus>Nouvel essai</h2>
+<h2 id="eTitle" style="font-size:26px;outline:none" tabindex="-1" autofocus>Nouvel essai</h2>
 <p class="origin" id="eFor"></p>
 <div class="f2">
 <label>Date<input id="e_date" type="date" required></label>
@@ -233,7 +257,7 @@ textarea{resize:vertical;min-height:90px}
 <div class="tq" id="tq" role="group" aria-label="Goût en un clic"></div>
 <label>Goût / résultat<input id="e_gout" maxlength="200" placeholder="Ex. Équilibré, légère amertume finale"></label>
 <div id="e_adv" aria-live="polite"></div>
-<fieldset class="modes"><legend class="origin" style="padding:0;margin-bottom:4px">Et la recette ?</legend>
+<fieldset class="modes" id="e_modes"><legend class="origin" style="padding:0;margin-bottom:4px">Et la recette ?</legend>
 <label><input type="radio" name="e_mode" value="none" checked> Ne pas la modifier</label>
 <label><input type="radio" name="e_mode" value="next"> Appliquer le réglage conseillé pour le prochain essai</label>
 <label><input type="radio" name="e_mode" value="report"> Reporter les valeurs de cet essai</label>
@@ -266,12 +290,20 @@ textarea{resize:vertical;min-height:90px}
 <label>Ratio 1:<input id="r_ratio" type="number" min="0.5" step="0.1" inputmode="decimal"></label>
 <label>Sortie / eau (g)<input id="r_eau" type="number" min="0" step="0.1" inputmode="decimal"></label>
 </div>
-<p class="origin" style="font-size:13px">Modifiez deux valeurs, la troisième se calcule. Le champ modifié en dernier reste fixe.</p>
+<p class="origin" style="font-size:13px">Modifie deux valeurs, la troisième se calcule. Le champ modifié en dernier reste fixe.</p>
 <div class="res" id="r_res"></div>
 <label>Charger une recette<select id="r_rec"><option value="">—</option></select></label>
 </section>
 </div>
 <div class="frow" style="padding:0 22px 22px"><button class="btn ghost" id="closeT">Fermer</button></div>
+</dialog>
+
+<dialog id="dlgM" aria-labelledby="hm">
+<div class="mhead"><h2 id="hm" tabindex="-1" autofocus>Entretien</h2>
+<p class="origin">Chaque essai noté compte comme un café, même si sa recette est archivée.</p>
+<div class="row"><button class="btn ghost" id="m_plus" style="flex:0 1 auto">+ Café non noté</button><button class="btn ghost" id="m_moins" style="flex:0 1 auto" hidden>Retirer le dernier</button></div></div>
+<div class="tgrid" id="m_body"></div>
+<div class="frow" style="padding:0 22px 22px"><button class="btn ghost" id="closeM">Fermer</button></div>
 </dialog>
 
 <dialog id="dlgA">
@@ -290,7 +322,7 @@ textarea{resize:vertical;min-height:90px}
 
 <script>
 {
-const VERSION="0.8.0";
+const VERSION="0.9.0";
 const METHODES=["Espresso","V60","AeroPress","Piston","Chemex","Moka","Kalita","Cold brew","Autre"];
 const STATUTS={test:"À tester",reglage:"En réglage",ok:"Validée"};
 const $=id=>document.getElementById(id);
@@ -303,16 +335,17 @@ const ratioOf=r=>r.dose&&r.eau?r.eau/r.dose:null;
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const fmtD=s=>{const m=String(s||"").match(/^(\d{4})-(\d\d)-(\d\d)$/);return m?`${m[3]}/${m[2]}`:esc(s)};
 
-let aiLast=null,sample=null,sampleOK=false,aiCtl=null,aiId=null,aiNext=null,col=null,recettes=[],filtre="Toutes",editId=null,essaiId=null,lastDeleted=null;
-try{filtre=localStorage.getItem("cafe.filtre")||"Toutes";$("sort").value=localStorage.getItem("cafe.sort")||"recent";$("stat").value=localStorage.getItem("cafe.stat")||""}catch(e){}
+let aiLast=null,sample=null,sampleOK=false,aiCtl=null,aiId=null,aiNext=null,col=null,recettes=[],filtre="Toutes",editId=null,essaiId=null,essaiIdx=null,duChrono=false,undoFn=null;
+try{filtre=localStorage.getItem("cafe.filtre")||"Toutes";$("sort").value=localStorage.getItem("cafe.sort")||"utilise";$("stat").value=localStorage.getItem("cafe.stat")||""}catch(e){}
 const remember=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 
 $("ver").textContent="v"+VERSION;
 $("f_methode").innerHTML=METHODES.map(m=>`<option>${m}</option>`).join("");
 
 function chips(){
-  const counts={};recettes.forEach(r=>counts[r.methode]=(counts[r.methode]||0)+1);
-  const list=["Toutes",...METHODES.filter(m=>counts[m]),"Favoris"];
+  const counts={},act=recettes.filter(r=>!r.archive);act.forEach(r=>counts[r.methode]=(counts[r.methode]||0)+1);
+  const meth=METHODES.filter(m=>counts[m]),arch=recettes.length-act.length;if(arch)counts["Archivés"]=arch;
+  const list=["Toutes",...(meth.length>1?meth:[]),"Favoris",...(arch?["Archivés"]:[])];
   if(!list.includes(filtre))filtre="Toutes";
   $("chips").innerHTML=list.map(m=>`<button class="chip" data-m="${esc(m)}" aria-pressed="${m===filtre}">${esc(m)}${counts[m]?` · ${counts[m]}`:""}</button>`).join("");
   const uniq=k=>[...new Set(recettes.map(r=>r[k]).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join("");
@@ -321,11 +354,12 @@ function chips(){
 
 function vue(){
   const q=$("q").value.trim().toLowerCase(),st=$("stat").value,s=$("sort").value;
-  let l=recettes.filter(r=>filtre==="Toutes"||(filtre==="Favoris"?r.favori:r.methode===filtre));
+  let l=recettes.filter(r=>filtre==="Archivés"?r.archive:!r.archive).filter(r=>filtre==="Toutes"||filtre==="Archivés"||(filtre==="Favoris"?r.favori:r.methode===filtre));
   if(st)l=l.filter(r=>(r.statut||"test")===st);
   if(q)l=l.filter(r=>[r.nom,r.methode,r.torrefacteur,r.torref,r.origine,r.notes,r.machine,r.moulin,r.reglage,STATUTS[r.statut]].join(" ").toLowerCase().includes(q));
   const ord={ok:0,reglage:1,test:2};
-  const by={recent:(a,b)=>(b.creeLe||0)-(a.creeLe||0),nom:(a,b)=>a.nom.localeCompare(b.nom,"fr"),note:(a,b)=>(b.note||0)-(a.note||0),
+  const der=r=>(r.essais||[]).reduce((m,e)=>e.date>m?e.date:m,"");
+  const by={utilise:(a,b)=>der(b).localeCompare(der(a))||(b.creeLe||0)-(a.creeLe||0),recent:(a,b)=>(b.creeLe||0)-(a.creeLe||0),nom:(a,b)=>a.nom.localeCompare(b.nom,"fr"),note:(a,b)=>(b.note||0)-(a.note||0),
     statut:(a,b)=>(ord[a.statut]??3)-(ord[b.statut]??3)||a.nom.localeCompare(b.nom,"fr"),ratio:(a,b)=>(ratioOf(a)??99)-(ratioOf(b)??99)};
   return l.sort(by[s]||by.recent);
 }
@@ -387,10 +421,10 @@ function adviceHTML(c,head){
 
 function carte(r){
   const ra=ratioOf(r),st=r.statut||"test",es=Array.isArray(r.essais)?r.essais:[];
-  const w=ra?Math.max(4,Math.min(100,ra/18*100)):0;
+  const varie=k=>new Set(recettes.map(x=>x[k]||"")).size>1;
   const lien=typeof r.lien==="string"&&r.lien.startsWith("https://")?r.lien:"";
   const origin=[r.torrefacteur,r.torref,r.origine].filter(Boolean).join(" · ");
-  return `<article class="card" data-id="${esc(r.id)}">
+  return `<article class="card${r.archive?" archive":""}" data-id="${esc(r.id)}">
   <div class="ctop"><div><div class="tags"><span class="meth">${esc(r.methode)}</span><span class="st st-${esc(st)}">${esc(STATUTS[st]||st)}</span></div><h3>${esc(r.nom)}</h3></div>
   <button class="fav" data-act="fav" aria-pressed="${!!r.favori}" aria-label="Favori" title="Favori">${r.favori?"★":"☆"}</button></div>
   ${origin?`<p class="origin">${esc(origin)}</p>`:""}
@@ -400,34 +434,39 @@ function carte(r){
    <div><b>${esc(fmtT(r))}</b><span>temps</span></div>
    <div><b>${esc(r.reglage||"—")}</b><span>moulin</span></div>
   </div>
-  ${ra?`<div><div class="meta" style="justify-content:space-between"><span>Ratio 1:${fr(+ra.toFixed(1))}</span><span>${ra<2.6?"espresso normale":ra<4?"lungo":ra<10?"corsé":ra<15?"intense":"filtre"}</span></div><div class="ratio"><i style="width:${w}%"></i></div></div>`:""}
-  <div class="meta">${r.machine?`<span>${esc(r.machine)}</span>`:""}${r.moulin?`<span>${esc(r.moulin)}</span>`:""}${r.temp?`<span>${esc(r.temp)} °C</span>`:""}${r.note?`<span style="color:var(--gold)">${"★".repeat(Math.min(5,r.note))}</span>`:""}</div>
-  ${r.notes?`<p class="notes clamp">${esc(r.notes)}</p>`:""}
+  <div class="meta">${ra?`<span>Ratio 1:${fr(+ra.toFixed(1))}</span>`:""}${r.machine&&varie("machine")?`<span>${esc(r.machine)}</span>`:""}${r.moulin&&varie("moulin")?`<span>${esc(r.moulin)}</span>`:""}${r.temp?`<span>${esc(r.temp)} °C</span>`:""}${r.note?`<span style="color:var(--gold)">${"★".repeat(Math.min(5,r.note))}</span>`:""}</div>
+  ${r.notes?`<div><p class="notes clamp">${esc(r.notes)}</p>${r.notes.length>110||r.notes.split("\n").length>3?`<button class="lire" data-act="more">Tout lire</button>`:""}</div>`:""}
   ${es.length?`<details><summary>Carnet d'essais · ${es.length}</summary><ol class="ess">${
-    es.map((e,i)=>`<li><div><b>${e.date?fmtD(e.date)+" · ":"Essai "+(i+1)+" · "}${fr(e.dose)} → ${fr(e.eau)} g${e.temps!=null?" · "+esc(e.temps)+" s":""}${e.reglage?" · moulin "+esc(e.reglage):""}</b>${e.gout?`<span>${esc(e.gout)}</span>`:""}</div><button data-act="delE" data-i="${i}" aria-label="Supprimer l'essai" title="Supprimer l'essai">×</button></li>`).join("")
+    es.map((e,i)=>`<li><button class="ed" data-act="editE" data-i="${i}" title="Modifier l'essai"><b>${e.date?fmtD(e.date)+" · ":"Essai "+(i+1)+" · "}${fr(e.dose)} → ${fr(e.eau)} g${e.temps!=null?" · "+esc(e.temps)+" s":""}${e.reglage?" · moulin "+esc(e.reglage):""}</b>${e.gout?`<span>${esc(e.gout)}</span>`:""}</button><button data-act="delE" data-i="${i}" aria-label="Supprimer l'essai" title="Supprimer l'essai">×</button></li>`).reverse().join("")
   }</ol></details>`:""}
-  ${r.conseilClaude&&typeof r.conseilClaude==="object"?`<div class="advice"><h4>Conseil de Claude${r.conseilClaude.date?" · "+fmtD(r.conseilClaude.date):""}</h4>${r.conseilClaude.texte?`<div>${esc(r.conseilClaude.texte)}</div>`:""}<div class="next">Prochain essai : ${fr(r.conseilClaude.dose)} g → ${fr(r.conseilClaude.eau)} g${r.conseilClaude.reglage?` · moulin ${esc(r.conseilClaude.reglage)}`:""}</div></div>`:es.length?adviceHTML(conseil(r,es[es.length-1],es[es.length-2]),"Après l'essai "+es.length):""}
-  <div class="acts"><button class="pri" data-act="essai">+ Essai</button>${r.notes&&r.notes.length>140?`<button data-act="more">Tout lire</button>`:""}${sampleOK&&es.length?`<button data-act="ai">Analyser avec Claude</button>`:""}<button data-act="edit">Modifier</button><button data-act="dup">Dupliquer</button>${lien?`<a href="${esc(lien)}" target="_blank" rel="noopener">Fiche</a>`:""}</div>
+  ${r.archive?"":r.conseilClaude&&typeof r.conseilClaude==="object"?`<div class="advice"><h4>Conseil de Claude${r.conseilClaude.date?" · "+fmtD(r.conseilClaude.date):""}</h4>${r.conseilClaude.texte?`<div>${esc(r.conseilClaude.texte)}</div>`:""}<div class="next">Prochain essai : ${fr(r.conseilClaude.dose)} g → ${fr(r.conseilClaude.eau)} g${r.conseilClaude.reglage?` · moulin ${esc(r.conseilClaude.reglage)}`:""}</div></div>`:es.length?adviceHTML(conseil(r,es[es.length-1],es[es.length-2]),"Après l'essai "+es.length):""}
+  <div class="acts">${r.archive?`<button class="pri" data-act="unarch">Remettre dans le carnet</button>`:`<button class="pri" data-act="essai">+ Essai</button><button data-act="chrono">Chrono</button>`}${sampleOK&&es.length&&!r.archive?`<button data-act="ai">Analyser avec Claude</button>`:""}<button data-act="plus" aria-expanded="false">Plus…</button></div>
+  <div class="acts" data-plus hidden><button data-act="edit">Modifier</button><button data-act="dup">Dupliquer</button>${r.archive?"":`<button data-act="arch">Archiver</button>`}${lien?`<a href="${esc(lien)}" target="_blank" rel="noopener">Fiche</a>`:""}</div>
   </article>`;
 }
 
 function render(){
   chips();
   const l=vue(),open=new Set([...document.querySelectorAll(".card details[open]")].map(d=>d.closest(".card").dataset.id));
-  const n=recettes.length,ok=recettes.filter(r=>r.statut==="ok").length;
+  const act=recettes.filter(r=>!r.archive),n=act.length,nt=filtre==="Archivés"?recettes.length-n:n,ok=act.filter(r=>r.statut==="ok").length;
   $("count").textContent=n?`${n} recette${n>1?"s":""} dans le carnet · ${ok} validée${ok>1?"s":""}`:"Carnet vide pour l'instant";
-  $("info").textContent=l.length!==n?`${l.length} affichée${l.length>1?"s":""} sur ${n}`:"";
+  $("info").textContent=l.length!==nt?`${l.length} affichée${l.length>1?"s":""} sur ${nt}`:"";
   $("grid").innerHTML=l.map(carte).join("");
   open.forEach(id=>{const d=document.querySelector(`.card[data-id="${CSS.escape(id)}"] details`);if(d)d.open=true});
   if($("dlgT").open)toolOptions();
+  renderM();
   const e=$("empty");e.hidden=l.length>0;
-  e.textContent=n?"Aucune recette ne correspond à ces filtres.":"Aucune recette encore. Ajoutez la première avec « Nouvelle recette ».";
+  const q=$("q").value.trim().toLowerCase(),cach=q&&filtre!=="Archivés"?recettes.filter(r=>r.archive&&r.nom.toLowerCase().includes(q)).length:0;
+  e.textContent=cach?"Ce café est archivé : touche « Archivés » en haut pour le retrouver.":!n&&recettes.length?"Tous tes cafés sont archivés.":n?"Aucune recette ne correspond à ces filtres.":"Aucune recette encore. Ajoute la première avec « + Recette ».";
 }
 
+/* le toast doit être dans la fenêtre ouverte, sinon il passe derrière */
 function toast(msg,undo){
-  $("toastMsg").textContent=msg;$("undoBtn").hidden=!undo;$("toast").hidden=false;
+  ($("dlgE").open?$("dlgE"):document.querySelector("dialog[open]")||document.body).append($("toast"));
+  $("toastMsg").textContent=msg;undoFn=undo||null;$("undoBtn").hidden=!undo;$("toast").hidden=false;
   clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").hidden=true,undo?7000:3000);
 }
+document.querySelectorAll("dialog").forEach(d=>d.addEventListener("close",()=>{if(d.contains($("toast")))document.body.append($("toast"))}));
 
 function calc(){const d=num($("f_dose").value),e=num($("f_eau").value);$("calc").textContent=d&&e?`Ratio 1:${fr(+(e/d).toFixed(1))}`:""}
 
@@ -452,41 +491,50 @@ async function sauver(ev){
   data.dose=num(data.dose);data.eau=num(data.eau);data.temp=num(data.temp);
   Object.assign(data,parseT($("f_temps").value));
   data.note=+$("f_note").value||0;data.favori=old?.favori||false;data.essais=old?.essais||[];data.conseilClaude=old?.conseilClaude??null;
+  if(old?.archive){data.archive=true;data.archiveLe=old.archiveLe??null}
   data.creeLe=old?.creeLe||Date.now();data.modifieLe=Date.now();
   $("saveBtn").disabled=true;
   try{await (editId?col.doc(editId).set(data):col.add(data));$("dlg").close();toast(editId?"Recette mise à jour":"Recette ajoutée")}
-  catch(e){toast(e?.code==="quota_exceeded"?"Carnet plein : supprimez des recettes.":"Échec de l'enregistrement, réessayez.")}
+  catch(e){toast(e?.code==="quota_exceeded"?"Carnet plein : supprime des recettes.":"Échec de l'enregistrement, réessaie.")}
   finally{$("saveBtn").disabled=false}
 }
 
 async function supprimer(){
   const r=recettes.find(x=>x.id===editId);if(!r)return;
   const {id,...data}=r;
-  try{await col.doc(id).delete();lastDeleted={id,data};$("dlg").close();toast(`« ${r.nom} » supprimée`,true)}
+  try{
+    /* les cafés déjà faits restent dans le compteur d'entretien */
+    const garde=(r.essais||[]).length>0;
+    if(garde)await ent.doc("rec-"+id).set({type:"recette",machine:r.machine||"",moulin:r.moulin||"",methode:r.methode||"",essais:r.essais.map(e=>({date:e.date||"",dose:e.dose??r.dose??null}))});
+    try{await col.doc(id).delete()}catch(e){if(garde)await ent.doc("rec-"+id).delete().catch(()=>{});throw e}
+    $("dlg").close();toast(`« ${r.nom} » supprimée`,async()=>{await col.doc(id).set(data);if(garde)await ent.doc("rec-"+id).delete()})}
   catch(e){toast("Suppression impossible.")}
 }
 
-function ouvrirEssai(r){
-  essaiId=r.id;$("eFor").textContent=r.nom;
-  const es=r.essais||[],p=es[es.length-1]||{};
-  $("e_date").value=today();$("e_dose").value=r.dose??p.dose??"";$("e_eau").value=r.eau??p.eau??"";
-  $("e_temps").value="";$("e_reglage").value=r.reglage||p.reglage||"";$("e_gout").value="";
+function ouvrirEssai(r,i=null){
+  essaiId=r.id;essaiIdx=i;duChrono=false;$("eFor").textContent=r.nom;
+  const es=r.essais||[],ed=i!=null,p=(ed?es[i]:es[es.length-1])||{};
+  $("eTitle").textContent=ed?"Modifier l'essai":"Nouvel essai";$("saveE").textContent=ed?"Enregistrer":"Ajouter l'essai";
+  $("e_modes").hidden=ed;$("e_date").required=!ed;
+  $("e_date").value=ed?p.date||"":today();$("e_dose").value=(ed?p.dose:r.dose??p.dose)??"";$("e_eau").value=(ed?p.eau:r.eau??p.eau)??"";
+  $("e_temps").value=ed?p.temps??"":"";$("e_reglage").value=ed?p.reglage||"":r.reglage||p.reglage||"";$("e_gout").value=ed?p.gout||"":"";
   document.querySelector('input[name=e_mode][value=none]').checked=true;
   $("dlgE").showModal();previewE();
 }
+const precedent=r=>(r.essais||[])[essaiIdx!=null?essaiIdx-1:(r.essais||[]).length-1];
 
 async function sauverEssai(ev){
   ev.preventDefault();
   const r=recettes.find(x=>x.id===essaiId);if(!r||!col)return;
   const e={date:$("e_date").value,dose:num($("e_dose").value),eau:num($("e_eau").value),temps:num($("e_temps").value),reglage:$("e_reglage").value.trim(),gout:$("e_gout").value.trim()};
-  const patch={essais:[...(r.essais||[]),e],modifieLe:Date.now(),conseilClaude:null};
-  const mode=document.querySelector('input[name=e_mode]:checked')?.value||"none";
+  const ed=essaiIdx!=null,patch=ed?{essais:(r.essais||[]).map((x,i)=>i===essaiIdx?{...x,...e}:x),modifieLe:Date.now()}:{essais:[...(r.essais||[]),e],modifieLe:Date.now(),conseilClaude:null};
+  const mode=ed?"edit":document.querySelector('input[name=e_mode]:checked')?.value||"none";
   if(mode==="report"||mode==="ok"){Object.assign(patch,{dose:e.dose,eau:e.eau,reglage:e.reglage});if(mode==="ok")patch.statut="ok"}
-  if(mode==="next"){const c=conseil(r,e,(r.essais||[]).slice(-1)[0]);Object.assign(patch,{dose:c.next.dose,eau:c.next.eau,reglage:c.next.reglage})}
+  if(mode==="next"){const c=conseil(r,e,precedent(r));Object.assign(patch,{dose:c.next.dose,eau:c.next.eau,reglage:c.next.reglage})}
   if(mode==="none"&&r.statut==="test")patch.statut="reglage";
-  if(mode!=="none"&&mode!=="ok"&&r.statut!=="reglage")patch.statut="reglage";
+  if((mode==="next"||mode==="report")&&r.statut!=="reglage")patch.statut="reglage";
   $("saveE").disabled=true;
-  try{await col.doc(r.id).update(patch);$("dlgE").close();toast("Essai ajouté")}catch(err){toast("Échec de l'enregistrement, réessayez.")}
+  try{await col.doc(r.id).update(patch);$("dlgE").close();if(duChrono){duChrono=false;$("dlgT").close();resetT()}toast(ed?"Essai modifié":"Essai ajouté")}catch(err){toast("Échec de l'enregistrement, réessaie.")}
   finally{$("saveE").disabled=false}
 }
 
@@ -570,8 +618,8 @@ $("a_apply").onclick=async()=>{
 function curEssai(){return{date:$("e_date").value,dose:num($("e_dose").value),eau:num($("e_eau").value),temps:num($("e_temps").value),reglage:$("e_reglage").value.trim(),gout:$("e_gout").value.trim()}}
 function previewE(){
   const r=recettes.find(x=>x.id===essaiId);if(!r)return;
-  const e=curEssai(),c=conseil(r,e,(r.essais||[]).slice(-1)[0]);
-  $("e_adv").innerHTML=e.temps==null&&!e.gout?`<p class="origin">Saisissez le temps et le goût : le diagnostic et le réglage conseillé s'affichent ici.</p>`:adviceHTML(c);
+  const e=curEssai(),c=conseil(r,e,precedent(r));
+  $("e_adv").innerHTML=e.temps==null&&!e.gout?`<p class="origin">Saisis le temps et le goût : le diagnostic et le réglage conseillé s'affichent ici.</p>`:adviceHTML(c);
   const parts=e.gout.toLowerCase().split(",").map(x=>x.trim());$("tq").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(parts.includes(b.dataset.t))));
   document.querySelector('input[name=e_mode][value=next]').parentElement.hidden=!c.change;
 }
@@ -589,11 +637,11 @@ $("form").onsubmit=sauver;
 $("formE").onsubmit=sauverEssai;
 $("delBtn").onclick=supprimer;
 $("f_dose").oninput=$("f_eau").oninput=calc;
-$("undoBtn").onclick=async()=>{if(!lastDeleted)return;const d=lastDeleted;lastDeleted=null;$("toast").hidden=true;try{await col.doc(d.id).set(d.data)}catch(e){toast("Restauration impossible.")}};
+$("undoBtn").onclick=async()=>{const f=undoFn;if(!f)return;undoFn=null;$("toast").hidden=true;try{await f()}catch(e){toast("Annulation impossible.")}};
 $("q").oninput=render;
 $("sort").onchange=()=>{remember("cafe.sort",$("sort").value);render()};
 $("stat").onchange=()=>{remember("cafe.stat",$("stat").value);render()};
-$("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;filtre=b.dataset.m;remember("cafe.filtre",filtre);render()};
+$("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;filtre=b.dataset.m;if(filtre!=="Archivés")remember("cafe.filtre",filtre);render()};
 $("grid").onclick=async e=>{
   const b=e.target.closest("button[data-act]");if(!b)return;
   const card=b.closest(".card"),r=recettes.find(x=>x.id===card.dataset.id);if(!r)return;
@@ -602,12 +650,128 @@ $("grid").onclick=async e=>{
   else if(a==="dup")ouvrir(r,true);
   else if(a==="essai")ouvrirEssai(r);
   else if(a==="ai")ouvrirAI(r);
+  else if(a==="chrono")openTools("",r.id);
+  else if(a==="editE")ouvrirEssai(r,+b.dataset.i);
+  else if(a==="plus"){const p=card.querySelector("[data-plus]");p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden));b.textContent=p.hidden?"Plus…":"Moins"}
   else if(a==="more"){const p=card.querySelector(".notes");p.classList.toggle("clamp");b.textContent=p.classList.contains("clamp")?"Tout lire":"Réduire"}
   else if(!col)return;
+  else if(a==="arch"||a==="unarch"){const on=a==="arch",ref=col.doc(r.id);b.disabled=true;
+    try{await ref.update({archive:on,archiveLe:on?Date.now():null});toast(on?`« ${r.nom} » archivé`:`« ${r.nom} » de retour dans le carnet`,()=>ref.update({archive:!on,archiveLe:r.archiveLe??null}))}
+    catch(err){toast("Impossible de modifier l'archivage.");b.disabled=false}}
   else if(a==="fav"){b.disabled=true;try{await col.doc(r.id).update({favori:!r.favori})}catch(err){toast("Impossible de modifier le favori.")}b.disabled=false}
-  else if(a==="delE"){const es=[...(r.essais||[])];const [gone]=es.splice(+b.dataset.i,1);b.disabled=true;
-    try{await col.doc(r.id).update({essais:es});toast("Essai supprimé")}catch(err){toast("Suppression impossible.");b.disabled=false}}
+  else if(a==="delE"){const avant=r.essais||[],es=avant.filter((_,i)=>i!==+b.dataset.i),ref=col.doc(r.id);b.disabled=true;
+    try{await ref.update({essais:es});toast("Essai supprimé",()=>ref.update({essais:avant}))}catch(err){toast("Suppression impossible.");b.disabled=false}}
 };
+
+/* ---- Entretien ----
+   Collection « entretien » : {type:"fait",tache,date}, {type:"cafe",date,dose} (café non noté),
+   {type:"recette",essais} (cafés d'une recette supprimée), et le document « reglages » {jours:{tache:n}} (0 = pas de rappel). */
+const NOTICE_SAGE="https://assets.sageappliances.com/SES450/SES450_EU_UG6_E21_FA_WEB.pdf",NOTICE_BARATZA="https://cdn.shopify.com/s/files/1/1656/1527/files/manual-encore-esp-v1-0-en.pdf",GUIDE_BARATZA="https://www.baratza.com/en-au/blog/cleaning/grinder-cleaning-essentials";
+const EQUIP=[
+ {id:"machine",nom:"SAGE The Bambino",apres:"purger et essuyer la buse vapeur, rincer le panier et le porte-filtre, vider le bac d'égouttage.",taches:[
+  {id:"douchette",nom:"Rincer le groupe et la douchette",jours:14,src:"Sage demande de le faire « périodiquement », sans chiffre : les 14 jours sont une proposition de Cran.",url:NOTICE_SAGE,pas:["Essuie l'intérieur du groupe et la douchette avec un chiffon humide.","Mets le panier et le porte-filtre en place, sans café, et lance de l'eau chaude avec 2 CUP.","La notice ne prévoit pas de pastille de nettoyage (backflush) sur ce modèle."]},
+  {id:"detartrage",nom:"Détartrer la machine",jours:90,src:"Sage : tous les 90 jours avec une eau de dureté 4, tous les 60 jours en dureté 6. À faire aussi dès que le bouton 2 CUP clignote en continu.",url:NOTICE_SAGE,pas:["Vide le bac d'égouttage. Remplis le réservoir jusqu'au repère DESCALE et ajoute le détartrant.","Pose un récipient de 2 L sous le groupe et la buse vapeur.","Appuie 5 secondes sur 2 CUP et vapeur en même temps.","Quand le cycle se met en pause, rince le réservoir, remplis-le jusqu'à MAX et appuie sur 2 CUP pour le rinçage."]},
+  {id:"filtre",nom:"Changer le filtre à eau",jours:90,src:"Sage : tous les 3 mois ou 40 L. Si tu n'utilises pas de filtre, mets 0 au rappel.",url:NOTICE_SAGE,pas:["Remplace la cartouche dans le porte-filtre du réservoir.","Un filtre à jour espace les détartrages."]}]},
+ {id:"moulin",nom:"Baratza Encore ESP",apres:"rien d'obligatoire. Moulin débranché, un chiffon sec ou à peine humide suffit pour l'extérieur.",taches:[
+  {id:"brossage",nom:"Brosser les meules",jours:30,src:"Baratza : environ une fois par mois pour un usage quotidien.",url:NOTICE_BARATZA,pas:["Débranche le moulin, retire la trémie et la meule annulaire.","Brosse les deux meules avec la brosse fournie.","Jamais d'eau sur les meules : elles rouillent."]},
+  {id:"complet",nom:"Nettoyer le moulin à fond",jours:42,couvre:"brossage",src:"Baratza : toutes les 4 à 6 semaines, plus souvent avec des torréfactions foncées. Compte aussi comme un brossage.",url:GUIDE_BARATZA,pas:["Mouds le café restant, débranche, puis retire la trémie et la meule du haut.","Brosse les meules, la chambre et la goulotte.","Lave la trémie, son couvercle et le bac à la main, à l'eau tiède savonneuse, et laisse sécher à l'air.","Avec des cafés foncés, passe aussi des pastilles de nettoyage pour moulin."]}]}];
+const TACHES=EQUIP.flatMap(e=>e.taches.map(t=>({...t,equip:e.id})));
+let ent=null,suivi=[],entOK=false,recOK=false;
+const jourN=s=>{const m=String(s||"").match(/^(\d{4})-(\d\d)-(\d\d)$/);return m?Date.UTC(+m[1],m[2]-1,+m[3])/864e5:null};
+const pl=(n,m)=>`${n} ${m}${n>1?"s":""}`;
+/* un matériel non précisé compte comme celui de la maison */
+function cafes(eq){
+  const ok=r=>eq==="moulin"?!r.moulin||/encore/i.test(r.moulin):r.machine?/bambino/i.test(r.machine):(r.methode||"Espresso")==="Espresso";
+  return [...recettes,...suivi.filter(d=>d.type==="recette")].filter(ok).flatMap(r=>(Array.isArray(r.essais)?r.essais:[]).map(e=>({date:e.date||"",g:num(e.dose??r.dose)||0})))
+    .concat(suivi.filter(d=>d.type==="cafe").map(d=>({date:d.date||"",g:num(d.dose)||0})));
+}
+const joursDe=t=>{const v=suivi.find(d=>d.id==="reglages")?.jours?.[t.id];return typeof v==="number"?v:t.jours};
+const faitsDe=t=>suivi.filter(d=>d.type==="fait"&&d.tache===t.id&&jourN(d.date)!=null).sort((a,b)=>b.date.localeCompare(a.date));
+function etatTache(t){
+  const l=cafes(t.equip),now=jourN(today()),premier=l.map(c=>c.date).filter(d=>jourN(d)!=null).sort()[0]||today();
+  const dern=[t,...TACHES.filter(x=>x.couvre===t.id)].map(x=>faitsDe(x)[0]?.date||"").sort().pop()||"";
+  const base=dern||premier,j=joursDe(t),reste=j?jourN(base)+j-now:null,dep=l.filter(c=>c.date>base||(!dern&&c.date===base));
+  return {dern,base,j,reste,n:dep.length,g:dep.reduce((a,c)=>a+c.g,0),du:reste!=null&&reste<=0,bientot:reste!=null&&reste>0&&reste<=7,part:j?Math.max(0,Math.min(100,(now-jourN(base))/j*100)):0};
+}
+function tacheHTML(t){
+  const e=etatTache(t),f=faitsDe(t),auj=f[0]?.date===today();
+  const quand=e.reste==null?"Pas de rappel":e.reste>0?`Dans ${pl(e.reste,"jour")}`:!e.dern||e.reste===0?"À faire":`En retard de ${pl(-e.reste,"jour")}`;
+  const depuis=e.dern?`fait le ${fmtD(e.dern)}`:`jamais noté, compté depuis le ${fmtD(e.base)}`;
+  return `<div class="tache ${e.du?"du":e.bientot?"bientot":""}" data-t="${t.id}">
+  <div class="l1"><div><h4>${esc(t.nom)}</h4><p class="etat"><strong>${quand}</strong> · ${depuis} · ${pl(e.n,"café")} depuis</p></div>
+  <button class="btn${e.du?"":" ghost"}" data-m="fait"${auj?" disabled":""}>${auj?"Fait":"C'est fait"}</button></div>
+  ${e.j?`<div class="jauge"><i style="width:${e.part}%"></i></div>`:""}
+  <details><summary>Comment faire, dates et rappel</summary>
+  <ol>${t.pas.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>
+  <p class="src">${esc(t.src)} <a href="${t.url}" target="_blank" rel="noopener">Source</a></p>
+  ${f.length?`<div class="hist">${f.slice(0,6).map(d=>`<button data-m="oublie" data-id="${esc(d.id)}" aria-label="Retirer la date du ${fmtD(d.date)}">${fmtD(d.date)} ×</button>`).join("")}</div>`:""}
+  <div class="mini"><label>Fait un autre jour<input type="date" id="md_${t.id}" max="${today()}"></label><button class="btn ghost" data-m="date">Noter</button></div>
+  <div class="mini"><label>Rappel tous les (jours, 0 = aucun)<input type="number" id="mj_${t.id}" min="0" max="730" step="1" inputmode="numeric" value="${e.j}"></label><button class="btn ghost" data-m="jours">Enregistrer</button></div>
+  </details></div>`;
+}
+function renderM(){
+  const pret=entOK&&recOK,dus=pret?TACHES.filter(t=>etatTache(t).du):[];
+  document.querySelectorAll(".badge").forEach(b=>{b.hidden=!dus.length;b.textContent=dus.length});
+  $("rappel").hidden=!dus.length;
+  $("rappelTxt").innerHTML=dus.length?`<b>${pl(dus.length,"entretien")} à faire</b>${dus.map(t=>esc(t.nom)).join(", ")}`:"";
+  if(!$("dlgM").open)return;
+  $("m_plus").disabled=!pret;$("m_moins").hidden=!suivi.some(d=>d.type==="cafe");
+  if(!pret){$("m_body").innerHTML=`<p class="origin">Chargement du suivi…</p>`;return}
+  const act=document.activeElement;
+  if($("m_body").contains(act)&&act.tagName==="INPUT")return; /* ne pas effacer une saisie en cours */
+  const open=[...$("m_body").querySelectorAll("details[open]")].map(d=>d.closest(".tache").dataset.t);
+  const plus=suivi.filter(d=>d.type==="cafe").length;
+  $("m_body").innerHTML=EQUIP.map(q=>{
+    const l=cafes(q.id),g=l.reduce((a,c)=>a+c.g,0),kg=g/1000;
+    return `<section class="panel"><h3>${esc(q.nom)}</h3><p class="big">${q.id==="moulin"?`<b>${g<1000?Math.round(g)+" g":fr(+kg.toFixed(1))+" kg"}</b> moulus en ${pl(l.length,"café")}`:`<b>${l.length}</b> café${l.length>1?"s":""} préparé${l.length>1?"s":""}${plus?`, dont ${plus} non noté${plus>1?"s":""}`:""}`}</p>
+    ${q.id==="moulin"?`<p class="src" style="margin:0">Meules acier : environ 227 kg de café (500 lb) avant usure, selon un technicien Baratza. <a href="https://baristamagazine.com/ask-a-technician-baratza" target="_blank" rel="noopener">Source</a></p>`:""}
+    <p class="src" style="margin:0">Après chaque café : ${esc(q.apres)}</p>
+    ${q.taches.map(t=>tacheHTML({...t,equip:q.id})).join("")}</section>`}).join("");
+  open.forEach(i=>{const d=$("m_body").querySelector(`[data-t="${i}"] details`);if(d)d.open=true});
+}
+function openM(){if(!$("dlgM").open)$("dlgM").showModal();renderM();$("dlgM").scrollTop=0}
+async function noter(t,date){
+  if(faitsDe(t).some(d=>d.date===date)){toast("Déjà noté à cette date.");return}
+  const ref=await ent.add({type:"fait",tache:t.id,date,creeLe:Date.now()});
+  toast(`${t.nom} : noté le ${fmtD(date)}`,()=>ent.doc(ref.id).delete());
+}
+$("m_body").onclick=async ev=>{
+  const b=ev.target.closest("button[data-m]");if(!b||!ent)return;
+  document.activeElement?.blur?.(); /* Safari laisse le focus dans le champ */
+  const t=TACHES.find(x=>x.id===b.closest(".tache").dataset.t),m=b.dataset.m;b.disabled=true;
+  try{
+    if(m==="fait")await noter(t,today());
+    else if(m==="date"){const v=$("md_"+t.id).value;if(jourN(v)==null||v>today())toast("Choisis une date passée ou celle du jour.");else await noter(t,v)}
+    else if(m==="oublie"){const d=suivi.find(x=>x.id===b.dataset.id);if(d){const {id,...data}=d;await ent.doc(id).delete();toast("Date retirée",()=>ent.doc(id).set(data))}}
+    else if(m==="jours"){const n=Math.round(num($("mj_"+t.id).value)??-1);
+      if(n<0||n>730)toast("Entre un nombre de jours entre 0 et 730.");
+      else{await ent.doc("reglages").set({type:"reglages",jours:{...(suivi.find(d=>d.id==="reglages")?.jours||{}),[t.id]:n}});toast(n?`Rappel tous les ${pl(n,"jour")}`:"Rappel désactivé")}}
+  }catch(e){toast("Échec de l'enregistrement, réessaie.")}
+  b.disabled=false;renderM();
+};
+$("m_plus").onclick=async()=>{
+  if(!ent)return;const b=$("m_plus");b.disabled=true;
+  const r=recettes.filter(x=>!x.archive&&x.dose).sort((a,c)=>(c.modifieLe||0)-(a.modifieLe||0))[0];
+  try{const ref=await ent.add({type:"cafe",date:today(),dose:r?.dose||17,creeLe:Date.now()});toast("Café ajouté au compteur",()=>ent.doc(ref.id).delete())}
+  catch(e){toast("Échec de l'enregistrement, réessaie.")}b.disabled=false};
+$("m_moins").onclick=async()=>{
+  const d=suivi.filter(x=>x.type==="cafe").sort((a,b)=>(b.creeLe||0)-(a.creeLe||0))[0];if(!d)return;const {id,...data}=d;
+  try{await ent.doc(id).delete();toast("Café retiré du compteur",()=>ent.doc(id).set(data))}catch(e){toast("Suppression impossible.")}};
+$("closeM").onclick=()=>{$("dlgM").close();if(location.hash==="#entretien")history.replaceState(null,"",location.pathname+location.search)};
+
+/* ---- Saisie gardée quand une nouvelle version recharge la page ---- */
+let brouillon=null;
+const champs=d=>[...$(d).querySelectorAll("input,select,textarea")];
+window.claude?.hot?.snapshot?.(()=>{const d=$("dlgE").open?"dlgE":$("dlg").open?"dlg":null;
+  return d?{d,id:d==="dlgE"?essaiId:editId,i:essaiIdx,v:champs(d).map(e=>e.type==="radio"?e.checked:e.value)}:{}});
+function reprendre(){
+  const b=brouillon;if(!b?.d||!recOK)return;brouillon=null;
+  const r=recettes.find(x=>x.id===b.id);if(document.querySelector("dialog[open]")||(b.id&&!r))return;
+  if(b.d==="dlgE")ouvrirEssai(r,b.i??null);else ouvrir(r||null);
+  champs(b.d).forEach((e,i)=>{if(b.v?.[i]!=null){if(e.type==="radio")e.checked=b.v[i];else e.value=b.v[i]}});
+  if(b.d==="dlgE")previewE();else calc();
+}
+{const h=window.claude?.hot,f=d=>{brouillon=d||null;reprendre()};if(h?.ready)h.ready(f);else f(h?.data)}
 
 /* ---- Chronomètre ---- */
 let t0=0,acc=0,run=false,raf=0,laps=[];
@@ -633,8 +797,8 @@ $("t_lap").onclick=()=>{const s=elapsed()/1000;laps.push(s);$("laps").innerHTML=
 $("t_rec").onchange=()=>{remember("cafe.trec",$("t_rec").value);tick()};
 $("t_save").onclick=()=>{
   const r=recettes.find(x=>x.id===$("t_rec").value);
-  if(!r){toast("Choisissez d'abord la recette en cours.");$("t_rec").focus();return}
-  ouvrirEssai(r);$("e_temps").value=Math.round(elapsed()/1000);previewE();
+  if(!r){toast("Choisis d'abord la recette en cours.");$("t_rec").focus();return}
+  ouvrirEssai(r);duChrono=true;$("e_temps").value=Math.round(elapsed()/1000);previewE();
   const d=num($("r_dose").value),e=num($("r_eau").value);if(d&&e&&calcFrom===r.id){$("e_dose").value=d;$("e_eau").value=e;previewE()}
 };
 document.addEventListener("keydown",e=>{if($("dlgT").open&&e.code==="Space"&&!/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)){e.preventDefault();startStop()}});
@@ -655,9 +819,9 @@ function showRes(){
   const d=num($("r_dose").value),r=num($("r_ratio").value),e=num($("r_eau").value);
   const p=PRESETS.find(x=>Math.abs(x[1]-r)<.05);
   $("presets").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(!!p&&b.dataset.r==p[1])));
-  if(!(d&&r&&e)){$("r_res").textContent="Entrez au moins deux valeurs.";return}
+  if(!(d&&r&&e)){$("r_res").textContent="Entre au moins deux valeurs.";return}
   const esp=r<=4;
-  $("r_res").innerHTML=`<b>${fr(d)} g → ${fr(e)} g</b> · ratio 1:${fr(+r.toFixed(2))}<br>${esp?`Pour un allongé, ajoutez 50 à 100 ml d'eau chaude après l'extraction.`:`Eau à prévoir : ${fr(Math.round(e))} g en tasse, environ ${fr(Math.round(e+d*2))} g à chauffer (le marc retient environ 2 g d'eau par gramme de café).`}`;
+  $("r_res").innerHTML=`<b>${fr(d)} g → ${fr(e)} g</b> · ratio 1:${fr(+r.toFixed(2))}<br>${esp?`Pour un allongé, ajoute 50 à 100 ml d'eau chaude après l'extraction.`:`Eau à prévoir : ${fr(Math.round(e))} g en tasse, environ ${fr(Math.round(e+d*2))} g à chauffer (le marc retient environ 2 g d'eau par gramme de café).`}`;
   try{localStorage.setItem("cafe.calc",JSON.stringify({d,r,e}))}catch(x){}
 }
 $("presets").innerHTML=PRESETS.map(([n,r])=>`<button type="button" data-r="${r}">${n} 1:${fr(r)}</button>`).join("");
@@ -669,18 +833,20 @@ if(!num($("r_dose").value)){$("r_dose").value=17;$("r_ratio").value=2;$("r_eau")
 showRes();
 
 function toolOptions(){
-  const opts=recettes.slice().sort((a,b)=>a.nom.localeCompare(b.nom,"fr")).map(r=>`<option value="${esc(r.id)}">${esc(r.nom)}</option>`).join("");
-  for(const [id,first] of [["t_rec","Aucune (plage 25-35 s)"],["r_rec","—"]]){const v=$(id).value;$(id).innerHTML=`<option value="">${first}</option>`+opts;$(id).value=recettes.some(r=>r.id===v)?v:""}
+  const opts=recettes.filter(r=>!r.archive).sort((a,b)=>a.nom.localeCompare(b.nom,"fr")).map(r=>`<option value="${esc(r.id)}">${esc(r.nom)}</option>`).join("");
+  for(const [id,first] of [["t_rec","Aucune (plage 25-35 s)"],["r_rec","—"]]){const v=$(id).value;$(id).innerHTML=`<option value="">${first}</option>`+opts;$(id).value=recettes.some(r=>r.id===v&&!r.archive)?v:""}
 }
-function openTools(focus){
-  toolOptions();if(!$("t_rec").value){try{const v=localStorage.getItem("cafe.trec");if(recettes.some(r=>r.id===v))$("t_rec").value=v}catch(x){}}
+function openTools(focus,rid){
+  toolOptions();if(rid&&!elapsed()){$("t_rec").value=rid;remember("cafe.trec",rid)}
+  if(!$("t_rec").value){try{const v=localStorage.getItem("cafe.trec");if(recettes.some(r=>r.id===v&&!r.archive))$("t_rec").value=v}catch(x){}}
   tick();if(!$("dlgT").open)$("dlgT").showModal();
   if(focus==="ratio")$("ratioPanel").scrollIntoView({block:"start"});else $("dlgT").scrollTop=0;
 }
 $("toolsBtn").onclick=$("mChrono").onclick=()=>openTools();
+$("entBtn").onclick=$("mEnt").onclick=$("rappelBtn").onclick=()=>openM();
 $("mAdd").onclick=()=>ouvrir(null);
 $("closeT").onclick=()=>{$("dlgT").close();if(/^#(chrono|ratio)$/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)};
-const fromHash=()=>{const h=location.hash;if(h==="#chrono")openTools();else if(h==="#ratio")openTools("ratio")};
+const fromHash=()=>{const h=location.hash;if(h==="#chrono")openTools();else if(h==="#ratio")openTools("ratio");else if(h==="#entretien")openM()};
 addEventListener("hashchange",fromHash);fromHash();
 /* écran allumé pendant le chrono, si le navigateur le permet */
 let lock=null;
@@ -692,14 +858,15 @@ $("count").textContent="Chargement du carnet…";
 
 (async()=>{
   const db=await claude.use("db").catch(()=>null);
-  if(!db){$("count").textContent="Sauvegarde indisponible";$("warn").textContent="Connectez-vous à claude.ai pour retrouver vos recettes.";$("addBtn").disabled=true;return}
-  col=db.collection("recettes");
+  if(!db){$("count").textContent="Sauvegarde indisponible";$("warn").textContent="Connecte-toi à claude.ai pour retrouver tes recettes.";$("addBtn").disabled=true;return}
+  col=db.collection("recettes");ent=db.collection("entretien");
+  ent.onSnapshot(s=>{suivi=s.docs.map(d=>({id:d.id,...d.data()}));entOK=true;renderM()},()=>{$("warn").textContent="Suivi d'entretien indisponible. Recharge la page plus tard."});
   const timer=setTimeout(()=>$("warn").textContent="Le carnet met du temps à répondre, les données affichées peuvent être anciennes.",10000);
   col.onSnapshot(snap=>{
     if(!snap.metadata.fromCache){clearTimeout(timer);$("warn").textContent=""}
-    recettes=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.nom);
-    render();
-  },()=>{clearTimeout(timer);$("warn").textContent="Connexion au carnet perdue. Rechargez la page plus tard."});
+    recettes=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.nom);recOK=true;
+    render();reprendre();
+  },()=>{clearTimeout(timer);$("warn").textContent="Connexion au carnet perdue. Recharge la page plus tard."});
 })();
 }
 </script>
