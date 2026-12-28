@@ -82,6 +82,7 @@ summary{cursor:pointer;font-weight:600;font-size:15px;min-height:32px;display:fl
 .tache details{border:0;padding:0}.tache summary{font-size:14px;min-height:44px;color:var(--accInk)}
 .tache ol{margin:0 0 8px;padding-inline-start:20px;font-size:15px}.tache li{margin:3px 0}
 .src{font-size:14px;color:var(--mute);margin:0 0 10px}.src a{color:var(--accInk)}
+.alerte{margin:0 0 10px;padding:10px 12px;border-radius:12px;font-size:15px;background:light-dark(#fbe3dc,#48201a);color:light-dark(#7a2411,#ffc4b3)}
 .mini{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:0 0 10px}.mini label{flex:1 1 150px}
 .hist{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;font-size:14px}.hist button{min-height:44px;border:1px solid var(--line);border-radius:999px;background:transparent;padding:0 12px}
 .acts button,.acts a{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;display:inline-flex;align-items:center;color:inherit;text-decoration:none;font-size:15px}
@@ -322,7 +323,7 @@ textarea{resize:vertical;min-height:90px}
 
 <script>
 {
-const VERSION="0.9.0";
+const VERSION="0.10.0";
 const METHODES=["Espresso","V60","AeroPress","Piston","Chemex","Moka","Kalita","Cold brew","Autre"];
 const STATUTS={test:"À tester",reglage:"En réglage",ok:"Validée"};
 const $=id=>document.getElementById(id);
@@ -665,16 +666,16 @@ $("grid").onclick=async e=>{
 
 /* ---- Entretien ----
    Collection « entretien » : {type:"fait",tache,date}, {type:"cafe",date,dose} (café non noté),
-   {type:"recette",essais} (cafés d'une recette supprimée), et le document « reglages » {jours:{tache:n}} (0 = pas de rappel). */
+   {type:"recette",essais} (cafés d'une recette supprimée), {type:"afaire",tache,date} (signalé à faire, jusqu'au prochain « fait »), et le document « reglages » {jours:{tache:n}} (0 = pas de rappel). */
 const NOTICE_SAGE="https://assets.sageappliances.com/SES450/SES450_EU_UG6_E21_FA_WEB.pdf",NOTICE_BARATZA="https://cdn.shopify.com/s/files/1/1656/1527/files/manual-encore-esp-v1-0-en.pdf",GUIDE_BARATZA="https://www.baratza.com/en-au/blog/cleaning/grinder-cleaning-essentials";
 const EQUIP=[
  {id:"machine",nom:"SAGE The Bambino",apres:"purger et essuyer la buse vapeur, rincer le panier et le porte-filtre, vider le bac d'égouttage.",taches:[
-  {id:"douchette",nom:"Rincer le groupe et la douchette",jours:14,src:"Sage demande de le faire « périodiquement », sans chiffre : les 14 jours sont une proposition de Cran.",url:NOTICE_SAGE,pas:["Essuie l'intérieur du groupe et la douchette avec un chiffon humide.","Mets le panier et le porte-filtre en place, sans café, et lance de l'eau chaude avec 2 CUP.","La notice ne prévoit pas de pastille de nettoyage (backflush) sur ce modèle."]},
-  {id:"detartrage",nom:"Détartrer la machine",jours:90,src:"Sage : tous les 90 jours avec une eau de dureté 4, tous les 60 jours en dureté 6. À faire aussi dès que le bouton 2 CUP clignote en continu.",url:NOTICE_SAGE,pas:["Vide le bac d'égouttage. Remplis le réservoir jusqu'au repère DESCALE et ajoute le détartrant.","Pose un récipient de 2 L sous le groupe et la buse vapeur.","Appuie 5 secondes sur 2 CUP et vapeur en même temps.","Quand le cycle se met en pause, rince le réservoir, remplis-le jusqu'à MAX et appuie sur 2 CUP pour le rinçage."]},
-  {id:"filtre",nom:"Changer le filtre à eau",jours:90,src:"Sage : tous les 3 mois ou 40 L. Si tu n'utilises pas de filtre, mets 0 au rappel.",url:NOTICE_SAGE,pas:["Remplace la cartouche dans le porte-filtre du réservoir.","Un filtre à jour espace les détartrages."]}]},
+  {id:"douchette",nom:"Rincer le groupe et la douchette",jours:14,src:"Sage demande de le faire « périodiquement », sans chiffre : les 14 jours sont une proposition de Cran.",url:NOTICE_SAGE,pas:["Essuie l'intérieur du groupe et la douchette avec un chiffon humide pour enlever le marc.", "Mets le panier et le porte-filtre en place, sans café, avec une tasse dessous.", "Appuie sur « 2 tasses » (2 CUP) pour faire couler de l'eau chaude.", "Vide la tasse et le bac d'égouttage."],note:"La notice ne prévoit pas de pastille de nettoyage (backflush) sur ce modèle."},
+  {id:"detartrage",nom:"Détartrer la machine",jours:90,src:"Sage : tous les 90 jours avec une eau de dureté 4, tous les 60 jours en dureté 6. À faire aussi dès que le bouton 2 CUP clignote en continu.",url:NOTICE_SAGE,pas:["Vide le bac d'égouttage et remets-le bien en place.", "Remplis le réservoir jusqu'à la ligne DESCALE et ajoute le détartrant.", "Pose un récipient de 2 L sous le groupe et la buse vapeur.", "Appuie 5 secondes sur « 2 tasses » (2 CUP) et « vapeur » (STEAM) ensemble. Le bouton « 2 tasses » clignote pendant tout le cycle.", "Quand la solution est écoulée, le cycle se met en pause. Rince le réservoir, remplis-le jusqu'à MAX, vide le récipient, puis remets les deux en place.", "Appuie sur « 2 tasses » pour lancer le rinçage. La machine est prête quand il se termine.", "Vide le récipient. Rince le bac et le réservoir, sèche-les bien et remets-les."],alerte:"De la vapeur brûlante peut sortir. Tant que le cycle tourne, ne retire pas le réservoir : attends la pause (étape 5).",note:"Conseils de vendeur, absents de la notice : un sachet de détartrant Sage pour 1 L d'eau (vérifie sur le sachet), et retirer le filtre à eau avant de commencer, puis le remettre après."},
+  {id:"filtre",nom:"Changer le filtre à eau",jours:90,src:"Sage : tous les 3 mois ou 40 L. Si tu n'utilises pas de filtre, mets 0 au rappel.",url:NOTICE_SAGE,pas:["Fais tremper le filtre neuf 5 minutes dans l'eau froide.", "Rince le support du filtre à l'eau froide.", "Place le filtre entre les deux parties du support et vérifie qu'elles s'emboîtent.", "Retire le réservoir. Aligne la base du support avec l'adaptateur au fond du réservoir et appuie pour le verrouiller.", "Remplis le réservoir et remets-le en place."]}]},
  {id:"moulin",nom:"Baratza Encore ESP",apres:"rien d'obligatoire. Moulin débranché, un chiffon sec ou à peine humide suffit pour l'extérieur.",taches:[
-  {id:"brossage",nom:"Brosser les meules",jours:30,src:"Baratza : environ une fois par mois pour un usage quotidien.",url:NOTICE_BARATZA,pas:["Débranche le moulin, retire la trémie et la meule annulaire.","Brosse les deux meules avec la brosse fournie.","Jamais d'eau sur les meules : elles rouillent."]},
-  {id:"complet",nom:"Nettoyer le moulin à fond",jours:42,couvre:"brossage",src:"Baratza : toutes les 4 à 6 semaines, plus souvent avec des torréfactions foncées. Compte aussi comme un brossage.",url:GUIDE_BARATZA,pas:["Mouds le café restant, débranche, puis retire la trémie et la meule du haut.","Brosse les meules, la chambre et la goulotte.","Lave la trémie, son couvercle et le bac à la main, à l'eau tiède savonneuse, et laisse sécher à l'air.","Avec des cafés foncés, passe aussi des pastilles de nettoyage pour moulin."]}]}];
+  {id:"brossage",nom:"Brosser les meules",jours:30,src:"Baratza : environ une fois par mois pour un usage quotidien.",url:NOTICE_BARATZA,pas:["Mouds les grains restants, puis débranche le moulin.", "Tourne la trémie à fond dans le sens antihoraire, jusqu'au triangle près de 40, et soulève-la. Garde bien son joint.", "Tourne la bague de réglage à fond dans le sens antihoraire, puis sors la meule supérieure tout droit par ses deux languettes. Facultatif, mais le brossage est plus complet.", "Brosse les meules avec la brosse fournie.", "Bague de réglage toujours à fond dans le sens antihoraire, replace la meule : languette rouge face au repère rouge.", "Pose le joint sur la meule, côté épais vers le bas.", "Aligne la trémie sur le triangle près de 40, appuie et tourne dans le sens horaire jusqu'au premier clic."],alerte:"Jamais d'eau sur les meules : elles rouillent.",note:"Pour revenir à ton réglage habituel, fais tourner le moulin ou garde-le vide de grains. Refais un essai avant de t'y fier."},
+  {id:"complet",nom:"Nettoyer le moulin à fond",jours:42,couvre:"brossage",src:"Baratza : toutes les 4 à 6 semaines, plus souvent avec des torréfactions foncées. Compte aussi comme un brossage.",url:GUIDE_BARATZA,pas:["Mouds les grains restants, puis débranche le moulin.", "Tourne la trémie à fond dans le sens antihoraire, jusqu'au triangle près de 40, et soulève-la. Garde bien son joint.", "Tourne la bague de réglage à fond dans le sens antihoraire, puis sors la meule supérieure tout droit par ses deux languettes.", "Brosse les deux meules, la chambre et la sortie du café.", "Lave à la main la trémie, son couvercle, son joint et le bac à mouture à l'eau tiède savonneuse. Rince et laisse sécher à l'air.", "Bague de réglage toujours à fond dans le sens antihoraire, replace la meule : languette rouge face au repère rouge.", "Pose le joint sur la meule, côté épais vers le bas.", "Aligne la trémie sur le triangle près de 40, appuie et tourne dans le sens horaire jusqu'au premier clic."],alerte:"Jamais d'eau sur les meules : elles rouillent. Pas de lave-vaisselle pour les pièces du moulin.",note:"Avec des cafés foncés ou huileux, passe aussi des pastilles pour moulin en suivant la dose de la boîte. Pour revenir à ton réglage habituel, fais tourner le moulin ou garde-le vide de grains, puis refais un essai avant de t'y fier."}]}];
 const TACHES=EQUIP.flatMap(e=>e.taches.map(t=>({...t,equip:e.id})));
 let ent=null,suivi=[],entOK=false,recOK=false;
 const jourN=s=>{const m=String(s||"").match(/^(\d{4})-(\d\d)-(\d\d)$/);return m?Date.UTC(+m[1],m[2]-1,+m[3])/864e5:null};
@@ -690,23 +691,28 @@ const faitsDe=t=>suivi.filter(d=>d.type==="fait"&&d.tache===t.id&&jourN(d.date)!
 function etatTache(t){
   const l=cafes(t.equip),now=jourN(today()),premier=l.map(c=>c.date).filter(d=>jourN(d)!=null).sort()[0]||today();
   const dern=[t,...TACHES.filter(x=>x.couvre===t.id)].map(x=>faitsDe(x)[0]?.date||"").sort().pop()||"";
+  const sig=suivi.find(d=>d.type==="afaire"&&d.tache===t.id&&(!dern||dern<d.date));
   const base=dern||premier,j=joursDe(t),reste=j?jourN(base)+j-now:null,dep=l.filter(c=>c.date>base||(!dern&&c.date===base));
-  return {dern,base,j,reste,n:dep.length,g:dep.reduce((a,c)=>a+c.g,0),du:reste!=null&&reste<=0,bientot:reste!=null&&reste>0&&reste<=7,part:j?Math.max(0,Math.min(100,(now-jourN(base))/j*100)):0};
+  return {sig,dern,base,j,reste,n:dep.length,g:dep.reduce((a,c)=>a+c.g,0),du:!!sig||(reste!=null&&reste<=0),bientot:!sig&&reste!=null&&reste>0&&reste<=7,part:sig?100:j?Math.max(0,Math.min(100,(now-jourN(base))/j*100)):0};
 }
 function tacheHTML(t){
   const e=etatTache(t),f=faitsDe(t),auj=f[0]?.date===today();
-  const quand=e.reste==null?"Pas de rappel":e.reste>0?`Dans ${pl(e.reste,"jour")}`:!e.dern||e.reste===0?"À faire":`En retard de ${pl(-e.reste,"jour")}`;
-  const depuis=e.dern?`fait le ${fmtD(e.dern)}`:`jamais noté, compté depuis le ${fmtD(e.base)}`;
+  const quand=e.sig&&!(e.dern&&e.reste<0)?"À faire":e.reste==null?"Pas de rappel":e.reste>0?`Dans ${pl(e.reste,"jour")}`:!e.dern||e.reste===0?"À faire":`En retard de ${pl(-e.reste,"jour")}`;
+  const depuis=e.dern?`fait le ${fmtD(e.dern)}`:e.sig?"pas fait depuis longtemps":`jamais noté, compté depuis le ${fmtD(e.base)}`;
   return `<div class="tache ${e.du?"du":e.bientot?"bientot":""}" data-t="${t.id}">
-  <div class="l1"><div><h4>${esc(t.nom)}</h4><p class="etat"><strong>${quand}</strong> · ${depuis} · ${pl(e.n,"café")} depuis</p></div>
+  <div class="l1"><div><h4>${esc(t.nom)}</h4><p class="etat"><strong>${quand}</strong> · ${depuis}${e.sig&&!e.dern?"":` · ${pl(e.n,"café")} depuis`}</p></div>
   <button class="btn${e.du?"":" ghost"}" data-m="fait"${auj?" disabled":""}>${auj?"Fait":"C'est fait"}</button></div>
-  ${e.j?`<div class="jauge"><i style="width:${e.part}%"></i></div>`:""}
-  <details><summary>Comment faire, dates et rappel</summary>
+  ${e.j||e.sig?`<div class="jauge"><i style="width:${e.part}%"></i></div>`:""}
+  <details><summary>Procédure pas à pas</summary>
+  ${t.alerte?`<p class="alerte">${esc(t.alerte)}</p>`:""}
   <ol>${t.pas.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>
-  <p class="src">${esc(t.src)} <a href="${t.url}" target="_blank" rel="noopener">Source</a></p>
+  ${t.note?`<p class="src">${esc(t.note)}</p>`:""}
+  <p class="src">${esc(t.src)} <a href="${t.url}" target="_blank" rel="noopener">Source</a></p></details>
+  <details><summary>Dates et rappel</summary>
   ${f.length?`<div class="hist">${f.slice(0,6).map(d=>`<button data-m="oublie" data-id="${esc(d.id)}" aria-label="Retirer la date du ${fmtD(d.date)}">${fmtD(d.date)} ×</button>`).join("")}</div>`:""}
   <div class="mini"><label>Fait un autre jour<input type="date" id="md_${t.id}" max="${today()}"></label><button class="btn ghost" data-m="date">Noter</button></div>
   <div class="mini"><label>Rappel tous les (jours, 0 = aucun)<input type="number" id="mj_${t.id}" min="0" max="730" step="1" inputmode="numeric" value="${e.j}"></label><button class="btn ghost" data-m="jours">Enregistrer</button></div>
+  ${e.sig?`<button class="btn ghost" data-m="designaler">Ne plus signaler « à faire »</button>`:e.du?"":`<button class="btn ghost" data-m="signaler">Signaler « à faire » dès maintenant</button>`}
   </details></div>`;
 }
 function renderM(){
@@ -719,7 +725,7 @@ function renderM(){
   if(!pret){$("m_body").innerHTML=`<p class="origin">Chargement du suivi…</p>`;return}
   const act=document.activeElement;
   if($("m_body").contains(act)&&act.tagName==="INPUT")return; /* ne pas effacer une saisie en cours */
-  const open=[...$("m_body").querySelectorAll("details[open]")].map(d=>d.closest(".tache").dataset.t);
+  const open=[...$("m_body").querySelectorAll("details[open]")].map(d=>[d.closest(".tache").dataset.t,[...d.parentNode.querySelectorAll("details")].indexOf(d)]);
   const plus=suivi.filter(d=>d.type==="cafe").length;
   $("m_body").innerHTML=EQUIP.map(q=>{
     const l=cafes(q.id),g=l.reduce((a,c)=>a+c.g,0),kg=g/1000;
@@ -727,7 +733,7 @@ function renderM(){
     ${q.id==="moulin"?`<p class="src" style="margin:0">Meules acier : environ 227 kg de café (500 lb) avant usure, selon un technicien Baratza. <a href="https://baristamagazine.com/ask-a-technician-baratza" target="_blank" rel="noopener">Source</a></p>`:""}
     <p class="src" style="margin:0">Après chaque café : ${esc(q.apres)}</p>
     ${q.taches.map(t=>tacheHTML({...t,equip:q.id})).join("")}</section>`}).join("");
-  open.forEach(i=>{const d=$("m_body").querySelector(`[data-t="${i}"] details`);if(d)d.open=true});
+  open.forEach(([i,k])=>{const d=$("m_body").querySelector(`[data-t="${i}"]`)?.querySelectorAll("details")[k];if(d)d.open=true});
 }
 function openM(){if(!$("dlgM").open)$("dlgM").showModal();renderM();$("dlgM").scrollTop=0}
 async function noter(t,date){
@@ -743,6 +749,8 @@ $("m_body").onclick=async ev=>{
     if(m==="fait")await noter(t,today());
     else if(m==="date"){const v=$("md_"+t.id).value;if(jourN(v)==null||v>today())toast("Choisis une date passée ou celle du jour.");else await noter(t,v)}
     else if(m==="oublie"){const d=suivi.find(x=>x.id===b.dataset.id);if(d){const {id,...data}=d;await ent.doc(id).delete();toast("Date retirée",()=>ent.doc(id).set(data))}}
+    else if(m==="signaler"){await ent.doc("afaire-"+t.id).set({type:"afaire",tache:t.id,date:today(),creeLe:Date.now()});toast("Signalé à faire")}
+    else if(m==="designaler"){await ent.doc("afaire-"+t.id).delete();toast("Signalement retiré")}
     else if(m==="jours"){const n=Math.round(num($("mj_"+t.id).value)??-1);
       if(n<0||n>730)toast("Entre un nombre de jours entre 0 et 730.");
       else{await ent.doc("reglages").set({type:"reglages",jours:{...(suivi.find(d=>d.id==="reglages")?.jours||{}),[t.id]:n}});toast(n?`Rappel tous les ${pl(n,"jour")}`:"Rappel désactivé")}}

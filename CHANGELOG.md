@@ -3,6 +3,11 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon [SemVer](https://semver.org/lang/fr/) :
 correctif = PATCH (0.6.1), ajout ou changement de fonction = MINOR (0.7.0), changement qui casse les données existantes = MAJOR.
 
+## [0.10.0] - 2026-12-28
+### Ajouté
+- Procédures d'entretien pas à pas dans « Entretien », vérifiées dans les notices Sage et Baratza : rinçage, détartrage, filtre à eau, brossage et nettoyage complet du moulin, avec les précautions à prendre. Les conseils qui ne viennent pas des notices sont signalés.
+- « Signaler à faire dès maintenant » : fait apparaître un entretien sans attendre son échéance, par exemple quand la machine clignote ou que la dernière date est inconnue.
+
 ## [0.9.0] - 2026-12-28
 ### Ajouté
 - Archivage : « Plus… » puis « Archiver » masque un café de la liste, du chrono et du calculateur, sans rien supprimer. Le filtre « Archivés » permet de le retrouver et de le remettre dans le carnet.
